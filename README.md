@@ -27,13 +27,18 @@ Keyboard shortcuts:
 - `3` / `S` — scattered star field
 - `4` — nebula
 - `5` / `V` — vortex
-- `N` — open the wish-card studio
+- `6` / `R` — stools formation
+- `N` — open the wish-card / greeting-card composer
 - `O` — snow globe
 - `G` — arctic gust (snow squall)
 - `C` — cycle camera lens
 - `F` — launch a firework
 - `K` — reveal the hidden shader "x-ray" panel
 - `Esc` — step back (close panel, return to the tree)
+
+## Greeting cards
+
+Cards composed in the studio hang on the tree. An opened card can be shared: the payload is carried in the page's `#card=` fragment, so the link reproduces the same card for whoever opens it.
 
 ## Notes
 
@@ -44,6 +49,7 @@ Keyboard shortcuts:
 
 - v1 — initial aurora starlight scene (deep-blue night palette).
 - v2 — twilight palette, five spatial formations, wish-card studio, snow globe, arctic gust, lens cycling, fireworks, hidden shader x-ray panel.
+- v3 — sixth formation (stools), 3D greeting-card composer, unfolded wax-sealed card reader with shareable `#card=` links, and high-resolution framed poster export.
 
 ## License
 

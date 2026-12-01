@@ -534,13 +534,386 @@
     }
 
     #topRightIcons,
-    #spatialControlDock {
+    #spatialControlDock,
+    #installationIsland {
       transition: opacity 0.85s var(--ease-silk), transform 0.65s var(--ease-silk);
     }
 
     body.zen-idle #topRightIcons:not(:hover),
-    body.zen-idle #spatialControlDock:not(:hover) {
-      opacity: 0.32;
+    body.zen-idle #spatialControlDock:not(:hover),
+    body.zen-idle #installationIsland:not(:hover) {
+      opacity: 0.36;
+    }
+
+    /* Apple VisionOS Dynamic Island — Collapsible Spatial Mode & Canton Red-Stool Studio */
+    #installationIsland {
+      position: fixed;
+      top: clamp(16px, 2.5vh, 26px);
+      left: clamp(16px, 2.5vw, 28px);
+      z-index: 14;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px 4px 6px;
+      border-radius: 999px;
+      background: rgba(34, 27, 46, 0.46);
+      border: 1px solid rgba(255, 242, 246, 0.24);
+      box-shadow:
+        0 16px 40px rgba(8, 5, 18, 0.38),
+        0 0 24px rgba(255, 210, 226, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(30px) saturate(185%);
+      -webkit-backdrop-filter: blur(30px) saturate(185%);
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      transition:
+        padding 0.42s var(--ease-apple),
+        gap 0.42s var(--ease-apple),
+        background 0.45s var(--ease-apple),
+        border-color 0.45s var(--ease-apple),
+        box-shadow 0.45s var(--ease-apple),
+        opacity 0.75s var(--ease-silk),
+        transform 0.48s var(--ease-spring);
+    }
+
+    body.stool-edition #installationIsland {
+      background: rgba(28, 22, 26, 0.64);
+      border-color: rgba(255, 120, 120, 0.36);
+      box-shadow:
+        0 18px 44px rgba(6, 4, 10, 0.52),
+        0 0 28px rgba(225, 25, 36, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+
+    #installationIsland.collapsed {
+      padding: 3px;
+      gap: 0;
+      cursor: pointer;
+    }
+
+    #installationIsland.collapsed:hover {
+      transform: scale(1.07);
+      border-color: rgba(255, 226, 236, 0.56);
+    }
+
+    #islandOrbBtn {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.09);
+      color: rgba(255, 246, 250, 0.92);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--ease-spring), background 0.35s var(--ease-apple), color 0.35s var(--ease-apple);
+    }
+
+    body.stool-edition #islandOrbBtn {
+      background: linear-gradient(135deg, rgba(235, 34, 46, 0.92), rgba(182, 14, 24, 0.95));
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(228, 26, 38, 0.48);
+    }
+
+    #islandOrbBtn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: scale(1.06);
+    }
+
+    body.stool-edition #islandOrbBtn:hover {
+      background: linear-gradient(135deg, #ff3b47, #c81422);
+    }
+
+    #islandOrbBtn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .island-collapsible-body {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 680px;
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      transform-origin: left center;
+      transition:
+        max-width 0.46s var(--ease-apple),
+        opacity 0.28s var(--ease-silk),
+        transform 0.42s var(--ease-apple),
+        margin 0.42s var(--ease-apple);
+    }
+
+    #installationIsland.collapsed .island-collapsible-body {
+      max-width: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-8px) scale(0.92);
+      margin: 0;
+    }
+
+    #islandFoldBtn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 238, 244, 0.68);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.28s var(--ease-apple), color 0.28s var(--ease-apple), transform 0.35s var(--ease-spring), width 0.35s var(--ease-apple), opacity 0.25s var(--ease-silk);
+    }
+
+    #islandFoldBtn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+
+    #islandFoldBtn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #installationIsland.collapsed #islandFoldBtn {
+      width: 0;
+      opacity: 0;
+      pointer-events: none;
+      padding: 0;
+    }
+
+    .island-brand-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding-right: 2px;
+      white-space: nowrap;
+    }
+
+    .island-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffc4da;
+      box-shadow: 0 0 10px rgba(255, 196, 218, 0.85);
+      transition: background 0.4s var(--ease-apple), box-shadow 0.4s var(--ease-apple);
+      flex-shrink: 0;
+    }
+
+    body.stool-edition .island-live-dot {
+      background: #ff3b44;
+      box-shadow: 0 0 12px rgba(255, 59, 68, 0.95);
+    }
+
+    .island-meta-stack {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+
+    .island-eyebrow {
+      font-family: "JetBrains Mono", "SF Mono", monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 236, 242, 0.52);
+    }
+
+    body.stool-edition .island-eyebrow {
+      color: rgba(255, 196, 178, 0.72);
+    }
+
+    .island-mode-title {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255, 250, 252, 0.94);
+    }
+
+    #islandQuickStoolBtn {
+      height: 28px;
+      padding: 0 11px 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 128, 132, 0.42);
+      background: linear-gradient(135deg, rgba(228, 26, 38, 0.82), rgba(186, 16, 28, 0.88));
+      color: #fff9fa;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(225, 25, 36, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.32s var(--ease-spring), box-shadow 0.32s var(--ease-apple), filter 0.3s var(--ease-apple);
+      white-space: nowrap;
+    }
+
+    #islandQuickStoolBtn:hover {
+      transform: scale(1.045);
+      box-shadow: 0 6px 20px rgba(235, 36, 48, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      filter: brightness(1.06);
+    }
+
+    #islandQuickStoolBtn:active {
+      transform: scale(0.95);
+    }
+
+    #islandQuickStoolBtn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    body.stool-edition #islandQuickStoolBtn {
+      display: none;
+    }
+
+    #stoolStudioControls {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.stool-edition #stoolStudioControls {
+      display: inline-flex;
+      animation: islandReveal 0.46s var(--ease-spring) both;
+    }
+
+    @keyframes islandReveal {
+      from {
+        opacity: 0;
+        transform: translateX(-6px) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    .stool-seg-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stool-pose-btn {
+      height: 25px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 240, 242, 0.72);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition:
+        background 0.3s var(--ease-apple),
+        color 0.3s var(--ease-apple),
+        transform 0.28s var(--ease-spring),
+        box-shadow 0.3s var(--ease-apple);
+      white-space: nowrap;
+    }
+
+    .stool-pose-btn:hover {
+      color: #ffffff;
+    }
+
+    .stool-pose-btn.active {
+      background: linear-gradient(135deg, #ff4f5a 0%, #d91522 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(225, 25, 36, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .stool-chip-action {
+      height: 27px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 236, 224, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 246, 240, 0.90);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-spring), background 0.28s var(--ease-apple), border-color 0.28s var(--ease-apple);
+      white-space: nowrap;
+    }
+
+    .stool-chip-action:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 220, 196, 0.48);
+      transform: scale(1.05);
+    }
+
+    .stool-chip-action:active {
+      transform: scale(0.94);
+    }
+
+    .stool-chip-action svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    body.stool-edition #merryTitle.visible {
+      color: rgba(255, 250, 242, 0.98);
+      text-shadow:
+        0 0 28px rgba(255, 210, 142, 0.48),
+        0 0 58px rgba(225, 28, 38, 0.30),
+        0 4px 18px rgba(10, 16, 14, 0.62);
+    }
+
+    @media (max-width: 760px) {
+      #installationIsland {
+        top: 62px;
+        left: 12px;
+        padding: 4px 6px;
+        gap: 5px;
+        border-radius: 22px;
+      }
+      #installationIsland:not(.collapsed) .island-collapsible-body {
+        flex-wrap: wrap;
+      }
+      .island-eyebrow {
+        display: none;
+      }
+      .stool-pose-btn {
+        padding: 0 8px;
+        font-size: 10.5px;
+      }
     }
 
     #breathToggle.active {
@@ -655,6 +1028,16 @@
       fill: rgba(44, 23, 40, 0.85);
     }
 
+    .glyph-pill-btn[data-mode="stools"] {
+      color: rgba(255, 198, 202, 0.92);
+    }
+
+    .glyph-pill-btn.active[data-mode="stools"] {
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff5460 0%, #dc1622 58%, #ff8c72 100%);
+      box-shadow: 0 0 22px rgba(228, 26, 38, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+
     .glyph-pill-btn.accent-card-btn {
       background: linear-gradient(135deg, rgba(255, 214, 228, 0.26), rgba(255, 232, 196, 0.24));
       border: 1px solid rgba(255, 228, 238, 0.38);
@@ -738,9 +1121,19 @@
       transform: scale(1.32);
     }
 
+    #spatialControlDock {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    #spatialControlDock::-webkit-scrollbar {
+      display: none;
+    }
+
     @media (max-width: 640px) {
-      #overtureScrubber { width: 46px; }
-      .glyph-pill-btn { width: 29px; height: 29px; }
+      #spatialControlDock { gap: 4px; padding: 4px 6px; }
+      #overtureScrubber { width: 36px; }
+      .glyph-pill-btn { width: 27px; height: 27px; }
     }
 
     /* Expanded Frosted Pearl Control Pod (Weather + Sliders + 6 Palettes + Music Box) */
@@ -1502,6 +1895,62 @@
     </div>
   </aside>
 
+  <header id="installationIsland" aria-label="空间艺术装置状态栏">
+    <button type="button" id="islandOrbBtn" title="展开 / 折叠左上角控制胶囊" aria-label="展开或折叠控制胶囊" aria-expanded="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M6.5 4.5h11a1.8 1.8 0 0 1 1.75 1.4L21 19.5h-3.6l-.8-3.8H7.4l-.8 3.8H3L4.75 5.9A1.8 1.8 0 0 1 6.5 4.5z"></path>
+        <path d="M8.6 12.2V9.8a3.4 3.4 0 0 1 6.8 0v2.4H8.6z"></path>
+      </svg>
+    </button>
+
+    <div class="island-collapsible-body" id="islandCollapsibleBody">
+      <div class="island-brand-cluster">
+        <span class="island-live-dot" id="islandLiveDot"></span>
+        <div class="island-meta-stack">
+          <span class="island-eyebrow" id="islandEyebrow">SPATIAL EDITION</span>
+          <span class="island-mode-title" id="islandModeTitle">极光星尘树</span>
+        </div>
+      </div>
+
+      <button type="button" id="islandQuickStoolBtn" title="切换为岭南红胶凳波普圣诞树装置 (快捷键 6 / R)" aria-label="切换红胶凳圣诞树">
+        <svg viewBox="0 0 24 24">
+          <path d="M6.5 4.5h11a1.8 1.8 0 0 1 1.75 1.4L21 19.5h-3.6l-.8-3.8H7.4l-.8 3.8H3L4.75 5.9A1.8 1.8 0 0 1 6.5 4.5z"></path>
+          <path d="M8.6 12.2V9.8a3.4 3.4 0 0 1 6.8 0v2.4H8.6z"></path>
+        </svg>
+        <span>红胶凳树</span>
+      </button>
+
+      <div id="stoolStudioControls" role="toolbar" aria-label="红胶凳装置互动控制">
+        <div class="stool-seg-track" role="tablist" aria-label="红胶凳陈列姿态">
+          <button type="button" class="stool-pose-btn active" data-stool-pose="hang" title="还原街拍视频自然悬挂角度">街头挂树</button>
+          <button type="button" class="stool-pose-btn" data-stool-pose="neat" title="美术馆几何对称阵列">秩序阵列</button>
+          <button type="button" class="stool-pose-btn" data-stool-pose="stack" title="大排档收纳叠放于红毯">排档叠凳</button>
+        </div>
+
+        <button type="button" id="stoolWaveBtn" class="stool-chip-action" title="触发全树55把红胶凳多米诺木琴声浪">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 12c2.5-4 5-4 7.5 0s5 4 7.5 0 4-3 5-1"></path>
+          </svg>
+          <span>声浪</span>
+        </button>
+
+        <button type="button" id="stoolLightBtn" class="stool-chip-action" title="切换展厅建筑光影氛围">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"></path>
+          </svg>
+          <span id="stoolLightLabel">暖金中庭</span>
+        </button>
+      </div>
+    </div>
+
+    <button type="button" id="islandFoldBtn" title="收起左上角控制栏" aria-label="收起左上角控制栏">
+      <svg viewBox="0 0 24 24">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+  </header>
+
   <div id="topRightIcons">
     <button id="topAddCardBtn" class="glass-glyph-btn" type="button" aria-label="写贺卡挂上圣诞树" title="写下专属火漆贺卡并挂上圣诞树">
       <svg viewBox="0 0 24 24">
@@ -1678,6 +2127,12 @@
       </button>
       <button type="button" class="glyph-pill-btn spatial-mode-btn" data-mode="vortex" title="双星恋人星环" aria-label="星环形态">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(-24 12 12)"></ellipse></svg>
+      </button>
+      <button type="button" class="glyph-pill-btn spatial-mode-btn" data-mode="stools" title="岭南红胶凳波普圣诞树 (快捷键 6 / R)" aria-label="红胶凳圣诞树形态">
+        <svg viewBox="0 0 24 24">
+          <path d="M6.5 4.2h11a1.8 1.8 0 0 1 1.75 1.4L21 19.8h-3.7l-.75-3.9H7.45L6.7 19.8H3L4.75 5.6A1.8 1.8 0 0 1 6.5 4.2z"></path>
+          <path d="M8.6 12.4V9.8a3.4 3.4 0 0 1 6.8 0v2.6H8.6z"></path>
+        </svg>
       </button>
     </div>
 
@@ -2155,6 +2610,59 @@
               this.lastChimeTime = 0;
               this.playFreq(f, 0.086, 2.3);
             }, idx * 75);
+          });
+        },
+
+        playStoolMarimba(tierNorm = 0.5, velocity = 0.13) {
+          if (!this.enabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          if (now - this.lastChimeTime < 0.022) return;
+          this.lastChimeTime = now;
+
+          const noteIdx = Math.max(0, Math.min(this.scale.length - 1, Math.round(tierNorm * (this.scale.length - 1))));
+          const baseFreq = this.scale[noteIdx] * 0.75;
+
+          // Tactile hollow-polypropylene resonant knock + warm marimba harmonic
+          const knockOsc = this.ctx.createOscillator();
+          knockOsc.type = 'triangle';
+          knockOsc.frequency.setValueAtTime(baseFreq * 1.52, now);
+          knockOsc.frequency.exponentialRampToValueAtTime(baseFreq, now + 0.032);
+
+          const knockEnv = this.ctx.createGain();
+          knockEnv.gain.setValueAtTime(0.0001, now);
+          knockEnv.gain.linearRampToValueAtTime(velocity * 1.15, now + 0.004);
+          knockEnv.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+
+          const bellOsc = this.ctx.createOscillator();
+          bellOsc.type = 'sine';
+          bellOsc.frequency.setValueAtTime(baseFreq * 2.0, now);
+
+          const bellEnv = this.ctx.createGain();
+          bellEnv.gain.setValueAtTime(0.0001, now);
+          bellEnv.gain.linearRampToValueAtTime(velocity * 0.45, now + 0.008);
+          bellEnv.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+          knockOsc.connect(knockEnv);
+          knockEnv.connect(this.master);
+          knockEnv.connect(this.reverb);
+
+          bellOsc.connect(bellEnv);
+          bellEnv.connect(this.master);
+          bellEnv.connect(this.reverb);
+
+          knockOsc.start(now);
+          bellOsc.start(now);
+          knockOsc.stop(now + 0.28);
+          bellOsc.stop(now + 1.2);
+        },
+
+        playStoolAssembleChord() {
+          if (!this.enabled || !this.ctx) return;
+          [0.08, 0.24, 0.42, 0.60, 0.78, 0.95].forEach((tn, idx) => {
+            setTimeout(() => {
+              this.lastChimeTime = 0;
+              this.playStoolMarimba(tn, 0.11);
+            }, idx * 58);
           });
         },
 
@@ -2847,6 +3355,7 @@
         uGrowth: { value: 0 },
         uDispersion: { value: 0 },
         uPulseWave: { value: 0 },
+        uStoolMode: { value: 0 },
         uRipples: { value: rippleArray },
         uColA: { value: curAuroraA },
         uColB: { value: curAuroraB }
@@ -2871,6 +3380,7 @@
           uniform float uGrowth;
           uniform float uDispersion;
           uniform float uPulseWave;
+          uniform float uStoolMode;
           uniform vec4 uRipples[5];
           uniform vec3 uColA;
           uniform vec3 uColB;
@@ -2921,7 +3431,11 @@
             float glowSpread = mix(0.085, 0.032, uDispersion);
             float treeGlow = exp(-dist * dist * glowSpread) * (0.28 + 0.72 * uGrowth + uPulseWave * 0.55);
             vec3 glowTint = mix(vec3(0.36, 0.24, 0.32), vec3(0.38, 0.26, 0.26), uDispersion * 0.75);
+            glowTint = mix(glowTint, vec3(0.46, 0.10, 0.12), uStoolMode * 0.85);
+            col = mix(col, vec3(0.065, 0.072, 0.085), uStoolMode * 0.52);
             col += glowTint * treeGlow;
+            float atriumPool = exp(-dist * dist * 0.045) * uStoolMode;
+            col += vec3(0.28, 0.16, 0.07) * atriumPool * shimmerWave * 0.55;
 
             float facet = iceFacets(xz * 0.52);
             float ridge = smoothstep(0.58, 0.72, facet) * 0.052 * horizonFade;
@@ -3163,6 +3677,7 @@
         uDispersion: { value: 0 },
         uScatter: { value: 0 },
         uVortex: { value: 0 },
+        uStoolMode: { value: 0 },
         uWindStrength: { value: 0.38 },
         uGustWave: { value: -12.0 },
         uFocusDim: { value: 0 },
@@ -3342,6 +3857,7 @@
             uDispersion: foliageUniforms.uDispersion,
             uScatter: foliageUniforms.uScatter,
             uVortex: foliageUniforms.uVortex,
+            uStoolMode: foliageUniforms.uStoolMode,
             uWindStrength: foliageUniforms.uWindStrength,
             uGustWave: foliageUniforms.uGustWave,
             uFocusDim: foliageUniforms.uFocusDim,
@@ -3373,6 +3889,7 @@
             uniform float uDispersion;
             uniform float uScatter;
             uniform float uVortex;
+            uniform float uStoolMode;
             uniform float uWindStrength;
             uniform float uGustWave;
             uniform float uFocusDim;
@@ -3545,8 +4062,16 @@
               baseCol = mix(baseCol, mix(aColor, vec3(1.0, 0.90, 0.94), 0.42), sLocal * 0.65);
 
               vec3 pulseColor = mix(vec3(1.0, 0.86, 0.92), vec3(1.0, 0.94, 0.78), fract(aSeed));
-              vColor = mix(baseCol, vec3(1.0, 0.98, 0.99), clamp(extraGlow * 0.62, 0.0, 0.88));
-              vColor = mix(vColor, pulseColor, pulseBoost * 0.75 + whirlGlow * 0.5);
+              vec3 classicCol = mix(baseCol, vec3(1.0, 0.98, 0.99), clamp(extraGlow * 0.62, 0.0, 0.88));
+              classicCol = mix(classicCol, pulseColor, pulseBoost * 0.75 + whirlGlow * 0.5);
+
+              // In Stool Installation Mode: 86% lush deep-emerald Noble Fir needles + 14% warm 2700K fairy lights
+              float isFairyBulb = step(0.86, fract(aSeed * 17.37));
+              vec3 deepFir = mix(vec3(0.035, 0.24, 0.115), vec3(0.095, 0.44, 0.21), fract(aSeed * 5.13));
+              vec3 warmBulb = mix(vec3(1.0, 0.80, 0.34), vec3(1.0, 0.94, 0.72), wave);
+              vec3 pineInstallationCol = mix(deepFir, warmBulb, isFairyBulb);
+              vColor = mix(classicCol, pineInstallationCol, uStoolMode);
+              vAlpha *= mix(1.0, mix(0.42, 0.98, isFairyBulb), uStoolMode);
 
               vec4 mv = modelViewMatrix * vec4(p, 1.0);
               float focalDist = abs(-mv.z - 13.5);
@@ -5283,6 +5808,589 @@
       mirrorGroup.add(mirrorStarGlow);
 
       // =========================================================================
+      // 13B. Canton Pop-Art Red Plastic Stool Installation (55 Sculpted 3D Stools,
+      //      Volumetric Deep-Fir Bough Core & Museum Red-Carpet Stanchion Plinth)
+      // =========================================================================
+      function mergeNonIndexedGeometries(geoList) {
+        // Compute smooth vertex normals BEFORE converting indexed meshes to non-indexed so curved molded fillets gleam seamlessly!
+        const prepared = geoList.map((g) => {
+          const src = g.clone();
+          if (!src.attributes.normal) {
+            src.computeVertexNormals();
+          }
+          const nonIdx = src.index ? src.toNonIndexed() : src;
+          if (!nonIdx.attributes.normal) {
+            nonIdx.computeVertexNormals();
+          }
+          return nonIdx;
+        });
+        let totalVerts = 0;
+        prepared.forEach((g) => { totalVerts += g.attributes.position.count; });
+        const posOut = new Float32Array(totalVerts * 3);
+        const normOut = new Float32Array(totalVerts * 3);
+        let offset = 0;
+        prepared.forEach((g) => {
+          const pArr = g.attributes.position.array;
+          const nArr = g.attributes.normal.array;
+          posOut.set(pArr, offset);
+          normOut.set(nArr, offset);
+          offset += pArr.length;
+        });
+        const merged = new THREE.BufferGeometry();
+        merged.setAttribute('position', new THREE.BufferAttribute(posOut, 3));
+        merged.setAttribute('normal', new THREE.BufferAttribute(normOut, 3));
+        return merged;
+      }
+
+      // 1:1 Industrial-Design Injection-Molded Cantonese Red Plastic Stool ("广东一体注塑加厚大排档红胶凳")
+      // Faithfully reproduces:
+      //  - One-piece tapered 4-sided "A"-shell body (wide coplanar legs + wide crossbar + top shoulder)
+      //  - Curved Dome-Arch upper window (±Z) & Rounded-Trapezoid upper window (±X) with 2.2cm inward return lips
+      //  - Rounded bottom foot arch cutout + 6 embossed vertical stiffener ribs on crossbar
+      //  - Smooth quarter-round splayed corner columns + stepped lower-corner outer foot cuffs (脚部外扩阶梯护脚筋)
+      //  - Smooth waterfall crown curving seamlessly into the top seat + central finger-lift hole + under-seat cross-ribs
+      function buildCantoneseRedStoolGeometry() {
+        const parts = [];
+        const H = 0.480;
+        const yShoulder = -0.022;
+        const HWall = H + yShoulder; // 0.458 vertical drop of sloped side shell
+        const halfTop = 0.130;
+        const halfBot = 0.192;
+        const rCTop = 0.028;
+        const rCBot = 0.034;
+        const panelHwTop = halfTop - rCTop; // 0.102
+        const panelHwBot = halfBot - rCBot; // 0.158
+        const dz = halfBot - halfTop;       // 0.062 outward splay
+        const slopeAng = Math.atan2(dz, HWall);
+        const faceLen = Math.hypot(HWall, dz);
+        const flangeDepth = 0.021;
+
+        // 1. Four Coplanar Sloped Molded "A"-Shell Side Panels (±Z Dome-Arch, ±X Rounded-Trapezoid + Vertical Ribs)
+        function createSlopedAShellPanel(archDome, rotQuarterTurns) {
+          const footInBot = 0.088;
+          const footInTop = 0.076;
+          const sArchTop = 0.122;
+          const rArch = 0.022;
+
+          const shape = new THREE.Shape();
+          // Start at bottom-left of panel seam, trace CCW around left foot -> bottom arch -> right foot -> top shoulder
+          shape.moveTo(-panelHwBot, 0);
+          shape.lineTo(-footInBot, 0);
+          shape.lineTo(-footInTop, sArchTop - rArch);
+          shape.quadraticCurveTo(-footInTop, sArchTop, -footInTop + rArch, sArchTop);
+          shape.lineTo(footInTop - rArch, sArchTop);
+          shape.quadraticCurveTo(footInTop, sArchTop, footInTop, sArchTop - rArch);
+          shape.lineTo(footInBot, 0);
+          shape.lineTo(panelHwBot, 0);
+          shape.lineTo(panelHwTop, faceLen);
+          shape.lineTo(-panelHwTop, faceLen);
+          shape.closePath();
+
+          // Upper Window Cutout Hole
+          const sWBot = 0.204; // leaves bold 0.082-tall horizontal crossbar!
+          const sWTop = 0.406;
+          const wBotHalf = 0.078;
+          const wTopHalf = 0.058;
+          const rWB = 0.016;
+
+          const hole = new THREE.Path();
+          hole.moveTo(-wBotHalf + rWB, sWBot);
+          hole.lineTo(wBotHalf - rWB, sWBot);
+          hole.quadraticCurveTo(wBotHalf, sWBot, wBotHalf - 0.002, sWBot + rWB);
+
+          if (archDome) {
+            const sSpring = 0.330;
+            const archHalfW = 0.063;
+            hole.lineTo(archHalfW, sSpring);
+            const domeSteps = 18;
+            for (let i = 1; i <= domeSteps; i++) {
+              const a = Math.PI * (i / domeSteps);
+              const hx = Math.cos(a) * archHalfW;
+              const hy = sSpring + Math.sin(a) * (sWTop + 0.008 - sSpring);
+              hole.lineTo(hx, hy);
+            }
+            hole.lineTo(-wBotHalf + 0.002, sWBot + rWB);
+            hole.quadraticCurveTo(-wBotHalf, sWBot, -wBotHalf + rWB, sWBot);
+          } else {
+            const rWT = 0.022;
+            hole.lineTo(wTopHalf, sWTop - rWT);
+            hole.quadraticCurveTo(wTopHalf, sWTop, wTopHalf - rWT, sWTop);
+            hole.lineTo(-wTopHalf + rWT, sWTop);
+            hole.quadraticCurveTo(-wTopHalf, sWTop, -wTopHalf, sWTop - rWT);
+            hole.lineTo(-wBotHalf + 0.002, sWBot + rWB);
+            hole.quadraticCurveTo(-wBotHalf, sWBot, -wBotHalf + rWB, sWBot);
+          }
+          shape.holes.push(hole);
+
+          const panelGeo = new THREE.ExtrudeGeometry(shape, {
+            depth: flangeDepth,
+            bevelEnabled: true,
+            bevelThickness: 0.0038,
+            bevelSize: 0.0034,
+            bevelSegments: 3,
+            curveSegments: 18
+          });
+          // Shift so outer glossy plastic face lies at z = 0 and inward return flange extends to -flangeDepth
+          panelGeo.translate(0, 0, -flangeDepth);
+          panelGeo.computeVertexNormals();
+          panelGeo.rotateX(-slopeAng);
+          panelGeo.translate(0, -H, halfBot);
+          if (rotQuarterTurns) {
+            panelGeo.rotateY(rotQuarterTurns * (Math.PI / 2));
+          }
+          parts.push(panelGeo);
+
+          // 6 Embossed Vertical Stiffener Grooves/Ribs across the middle of the horizontal crossbar
+          const sRibMid = (sArchTop + sWBot) * 0.5;
+          for (let kr = 0; kr < 6; kr++) {
+            const rx = (kr - 2.5) * 0.0175;
+            const ribGeo = new THREE.CylinderGeometry(0.0040, 0.0040, 0.046, 8);
+            ribGeo.computeVertexNormals();
+            ribGeo.translate(rx, sRibMid, 0.0035);
+            ribGeo.rotateX(-slopeAng);
+            ribGeo.translate(0, -H, halfBot);
+            if (rotQuarterTurns) {
+              ribGeo.rotateY(rotQuarterTurns * (Math.PI / 2));
+            }
+            parts.push(ribGeo);
+          }
+        }
+
+        createSlopedAShellPanel(true,  0);
+        createSlopedAShellPanel(false, 1);
+        createSlopedAShellPanel(true,  2);
+        createSlopedAShellPanel(false, 3);
+
+        // 2. Four Smoothly Rounded Splayed Quarter-Cylinder Corner Columns + Stepped Lower Foot Cuffs
+        function buildSmoothQuadGrid(rows, cols, evalFn, flipWinding) {
+          const vCount = (rows + 1) * (cols + 1);
+          const pos = new Float32Array(vCount * 3);
+          const indices = [];
+          let ptr = 0;
+          for (let r = 0; r <= rows; r++) {
+            const v = r / rows;
+            for (let c = 0; c <= cols; c++) {
+              const u = c / cols;
+              const p = evalFn(u, v);
+              pos[ptr++] = p[0];
+              pos[ptr++] = p[1];
+              pos[ptr++] = p[2];
+            }
+          }
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const i00 = r * (cols + 1) + c;
+              const i10 = i00 + 1;
+              const i01 = (r + 1) * (cols + 1) + c;
+              const i11 = i01 + 1;
+              if (flipWinding) {
+                indices.push(i00, i01, i11, i00, i11, i10);
+              } else {
+                indices.push(i00, i10, i11, i00, i11, i01);
+              }
+            }
+          }
+          const g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          g.setIndex(indices);
+          g.computeVertexNormals();
+          return g;
+        }
+
+        const cuffTopF = 0.29; // bottom 29% of each corner leg has the stepped outer reinforcement cuff
+        const cuffStep = 0.0095;
+
+        for (let ck = 0; ck < 4; ck++) {
+          const rotCorner = (px, pz) => {
+            let x = px, z = pz;
+            for (let r = 0; r < ck; r++) {
+              const nx = z, nz = -x;
+              x = nx; z = nz;
+            }
+            return [x, z];
+          };
+
+          const evalCorner = (u, f, rOff) => {
+            const phi = u * (Math.PI * 0.5);
+            const y = -H + f * HWall;
+            const cx = panelHwBot + (panelHwTop - panelHwBot) * f;
+            const rad = Math.max(0.006, rCBot + (rCTop - rCBot) * f + rOff);
+            const [rx, rz] = rotCorner(cx + Math.cos(phi) * rad, cx + Math.sin(phi) * rad);
+            return [rx, y, rz];
+          };
+
+          // Outer smooth rounded corner leg shell
+          parts.push(buildSmoothQuadGrid(14, 12, (u, v) => evalCorner(u, v, 0.0034), true));
+          // Inner hollow corner leg wall
+          parts.push(buildSmoothQuadGrid(12, 10, (u, v) => evalCorner(u, v, -flangeDepth), false));
+          // Bottom foot pad rim closing outer & inner walls
+          parts.push(buildSmoothQuadGrid(1, 10, (u, v) => evalCorner(u, 0.0, v === 0 ? 0.0034 : -flangeDepth), false));
+
+          // Stepped outer corner foot cuff (脚部外扩阶梯护脚筋, matching video closeup!)
+          parts.push(buildSmoothQuadGrid(6, 12, (u, v) => {
+            // Side taper near u=0 and u=1 so cuff blends cleanly onto adjacent leg pillars
+            const edgeTaper = Math.sin(Math.min(1, u * 6.0) * Math.PI * 0.5) * Math.sin(Math.min(1, (1 - u) * 6.0) * Math.PI * 0.5);
+            const topBevel = v > 0.84 ? (1.0 - (v - 0.84) / 0.16) : 1.0;
+            const extra = 0.0034 + cuffStep * edgeTaper * topBevel;
+            return evalCorner(u, v * cuffTopF, extra);
+          }, true));
+        }
+
+        // 3. Smooth Waterfall Crown + Rounded-Square Top Seat + Central Stadium/Oval Finger-Lift Hole
+        function evalRoundedSquarePerimeter(angleRad, hw, rc) {
+          // Exact point on rounded square of half-width hw and corner radius rc along ray angleRad
+          const ca = Math.cos(angleRad);
+          const sa = Math.sin(angleRad);
+          const pExp = 5.4;
+          const rSq = hw / Math.pow(Math.pow(Math.abs(ca), pExp) + Math.pow(Math.abs(sa), pExp), 1.0 / pExp);
+          const rClamp = Math.min(rSq, Math.hypot(hw - rc, hw - rc) + rc);
+          return [ca * rClamp, sa * rClamp];
+        }
+
+        const seatStations = [
+          // [hw, rc, y, holeBlend]
+          [halfTop + 0.0034, rCTop, -0.022, 0.00],
+          [halfTop + 0.0015, rCTop, -0.012, 0.00],
+          [halfTop - 0.0050, rCTop, -0.004, 0.00],
+          [halfTop - 0.0150, rCTop,  0.000, 0.00],
+          [0.072,            0.020,  0.000, 0.38],
+          [0.036,            0.016, -0.001, 0.88],
+          [0.026,            0.014, -0.005, 1.00],
+          [0.026,            0.014, -0.024, 1.00]
+        ];
+        const holeRx = 0.025, holeRz = 0.016;
+
+        parts.push(buildSmoothQuadGrid(seatStations.length - 1, 64, (u, v) => {
+          const ang = u * Math.PI * 2.0;
+          const sFloat = v * (seatStations.length - 1);
+          const i0 = Math.min(seatStations.length - 2, Math.floor(sFloat));
+          const frac = sFloat - i0;
+          const st0 = seatStations[i0];
+          const st1 = seatStations[i0 + 1];
+          const hw = st0[0] + (st1[0] - st0[0]) * frac;
+          const rc = st0[1] + (st1[1] - st0[1]) * frac;
+          const yv = st0[2] + (st1[2] - st0[2]) * frac;
+          const hb = st0[3] + (st1[3] - st0[3]) * frac;
+          const [ox, oz] = evalRoundedSquarePerimeter(ang, hw, rc);
+          const hx = Math.cos(ang) * holeRx;
+          const hz = Math.sin(ang) * holeRz;
+          return [ox * (1.0 - hb) + hx * hb, yv, oz * (1.0 - hb) + hz * hb];
+        }, true));
+
+        // Solid underside of top seat shell + 4 crisscrossing under-seat stiffener ribs (visible from below on upper tiers!)
+        parts.push(buildSmoothQuadGrid(4, 48, (u, v) => {
+          const ang = u * Math.PI * 2.0;
+          const hb = v;
+          const [ox, oz] = evalRoundedSquarePerimeter(ang, halfTop - 0.018, rCTop * 0.8);
+          const hx = Math.cos(ang) * (holeRx + 0.003);
+          const hz = Math.sin(ang) * (holeRz + 0.003);
+          return [ox * (1.0 - hb) + hx * hb, -0.016, oz * (1.0 - hb) + hz * hb];
+        }, false));
+
+        [0, Math.PI * 0.5, Math.PI * 0.25, -Math.PI * 0.25].forEach((ang) => {
+          [-1, 1].forEach((dir) => {
+            const rib = new THREE.BoxGeometry(0.076, 0.022, 0.007);
+            rib.computeVertexNormals();
+            rib.translate(dir * 0.066, -0.024, 0);
+            rib.rotateY(ang);
+            parts.push(rib);
+          });
+        });
+
+        return mergeNonIndexedGeometries(parts);
+      }
+
+      const mergedRedStoolGeo = buildCantoneseRedStoolGeometry();
+      const stoolLacquerMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe31824,
+        emissive: 0x4a0409,
+        emissiveIntensity: 0.26,
+        roughness: 0.16,
+        metalness: 0.06,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.08,
+        reflectivity: 0.96
+      });
+
+      // Dedicated Studio & Atrium Lighting for Glossy Lacquer-Red Stools & Deep Emerald Pine
+      const stoolKeyLight = new THREE.DirectionalLight(0xfff5e8, 0.0);
+      stoolKeyLight.position.set(6.5, 11.5, 9.5);
+      scene.add(stoolKeyLight);
+
+      const stoolAtriumWarmLight = new THREE.PointLight(0xffb85c, 0.0, 26);
+      stoolAtriumWarmLight.position.set(-7.5, 6.2, 6.5);
+      scene.add(stoolAtriumWarmLight);
+
+      const stoolRimLight = new THREE.DirectionalLight(0xffd8b0, 0.0);
+      stoolRimLight.position.set(0.0, 8.0, -10.5);
+      scene.add(stoolRimLight);
+
+      // Volumetric Deep-Emerald Pine Bough Core (provides realistic 3D depth occlusion behind front stools!)
+      const stoolPineCoreGroup = new THREE.Group();
+      const pineBoughCoreMat = new THREE.MeshStandardMaterial({
+        color: 0x0b361f,
+        emissive: 0x04170c,
+        emissiveIntensity: 0.35,
+        roughness: 0.86,
+        metalness: 0.04,
+        flatShading: true
+      });
+      (function buildLayeredPineCore() {
+        const tierCount = 9;
+        for (let t = 0; t < tierCount; t++) {
+          const frac = t / tierCount;
+          const nextFrac = (t + 1.18) / tierCount;
+          const rBot = TREE_BASE_RADIUS * Math.pow(1.0 - frac * 0.92, 0.90) * 0.84;
+          const hTier = (TREE_HEIGHT / tierCount) * 1.42;
+          const cone = new THREE.ConeGeometry(rBot, hTier, 13, 1);
+          const pos = cone.attributes.position;
+          for (let k = 0; k < pos.count; k++) {
+            const py = pos.getY(k);
+            if (py < 0) {
+              const flute = 0.90 + 0.14 * Math.sin(k * 2.7 + t * 1.3);
+              pos.setX(k, pos.getX(k) * flute);
+              pos.setZ(k, pos.getZ(k) * flute);
+            }
+          }
+          cone.computeVertexNormals();
+          const mesh = new THREE.Mesh(cone, pineBoughCoreMat);
+          mesh.position.y = TREE_BASE_Y + (frac * 0.88) * TREE_HEIGHT + hTier * 0.45;
+          mesh.rotation.y = t * 0.48;
+          stoolPineCoreGroup.add(mesh);
+        }
+        // Subtle cedar trunk at base
+        const trunk = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.28, 0.42, 1.1, 10),
+          new THREE.MeshStandardMaterial({ color: 0x2c1910, roughness: 0.9 })
+        );
+        trunk.position.y = 0.55;
+        stoolPineCoreGroup.add(trunk);
+      })();
+      stoolPineCoreGroup.visible = false;
+      treeGroup.add(stoolPineCoreGroup);
+
+      // Museum Red-Carpet Plinth & Brushed-Chrome Architectural Stanchion Ring (Tribute to video!)
+      const stoolPlinthGroup = new THREE.Group();
+      (function buildExhibitionPlinth() {
+        const carpetMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(3.76, 3.84, 0.065, 64),
+          new THREE.MeshStandardMaterial({
+            color: 0xb81420,
+            emissive: 0x380308,
+            emissiveIntensity: 0.24,
+            roughness: 0.78,
+            metalness: 0.05
+          })
+        );
+        carpetMesh.position.y = 0.032;
+        stoolPlinthGroup.add(carpetMesh);
+
+        // Brushed champagne-brass carpet bevel trim
+        const brassTrim = new THREE.Mesh(
+          new THREE.TorusGeometry(3.80, 0.022, 12, 96).rotateX(Math.PI / 2),
+          new THREE.MeshStandardMaterial({ color: 0xe5c185, metalness: 0.85, roughness: 0.24 })
+        );
+        brassTrim.position.y = 0.062;
+        stoolPlinthGroup.add(brassTrim);
+
+        // Modular Rounded-Corner Brushed Stainless-Steel Crowd Barrier Panels with Vertical Balusters (matching video!)
+        const chromeMat = new THREE.MeshStandardMaterial({
+          color: 0xdce2eb,
+          metalness: 0.90,
+          roughness: 0.16
+        });
+        const panelCount = 10;
+        const barrierR = 3.92;
+        const barH = 0.72;
+        const panelW = 2.0 * barrierR * Math.sin(Math.PI / panelCount) * 0.92;
+        const outerPipeR = 0.020;
+        const balusterGeo = new THREE.CylinderGeometry(0.009, 0.009, barH - 0.15, 8);
+        const legPostGeo = new THREE.CylinderGeometry(0.020, 0.020, barH - 0.08, 10);
+        const topBarGeo = new THREE.CylinderGeometry(outerPipeR, outerPipeR, panelW - 0.14, 10);
+        topBarGeo.rotateZ(Math.PI / 2);
+        const botBarGeo = new THREE.CylinderGeometry(0.014, 0.014, panelW - 0.04, 8);
+        botBarGeo.rotateZ(Math.PI / 2);
+        const cornerArcGeo = new THREE.TorusGeometry(0.07, outerPipeR, 8, 12, Math.PI * 0.5);
+
+        for (let i = 0; i < panelCount; i++) {
+          const ang = (i / panelCount) * Math.PI * 2.0;
+          const pGroup = new THREE.Group();
+          pGroup.position.set(Math.sin(ang) * barrierR, 0.03, Math.cos(ang) * barrierR);
+          pGroup.rotation.y = ang;
+
+          const topBar = new THREE.Mesh(topBarGeo, chromeMat);
+          topBar.position.y = barH;
+          pGroup.add(topBar);
+
+          const botBar = new THREE.Mesh(botBarGeo, chromeMat);
+          botBar.position.y = 0.14;
+          pGroup.add(botBar);
+
+          [-1, 1].forEach((sx) => {
+            const sideLeg = new THREE.Mesh(legPostGeo, chromeMat);
+            sideLeg.position.set(sx * (panelW * 0.5 - 0.002), (barH - 0.08) * 0.5, 0);
+            pGroup.add(sideLeg);
+
+            const elbow = new THREE.Mesh(cornerArcGeo, chromeMat);
+            elbow.position.set(sx * (panelW * 0.5 - 0.072), barH - 0.07, 0);
+            elbow.rotation.z = sx > 0 ? 0 : Math.PI * 0.5;
+            pGroup.add(elbow);
+          });
+
+          // 6 vertical inner stainless balusters per barrier section
+          for (let b = 0; b < 6; b++) {
+            const bx = ((b + 0.5) / 6 - 0.5) * (panelW - 0.18);
+            const bal = new THREE.Mesh(balusterGeo, chromeMat);
+            bal.position.set(bx, 0.14 + (barH - 0.14) * 0.5, 0);
+            pGroup.add(bal);
+          }
+          stoolPlinthGroup.add(pGroup);
+        }
+      })();
+      stoolPlinthGroup.visible = false;
+      treeGroup.add(stoolPlinthGroup);
+
+      // Build 55 Individually Articulated 3D Red Plastic Stools across 7 Conical Tiers!
+      const redStools = [];
+      const redStoolHitMeshes = [];
+      const STOOL_TIERS = [
+        { hNorm: 0.078, count: 13, scale: 1.82 },
+        { hNorm: 0.208, count: 11, scale: 1.68 },
+        { hNorm: 0.338, count: 9,  scale: 1.55 },
+        { hNorm: 0.466, count: 8,  scale: 1.42 },
+        { hNorm: 0.592, count: 6,  scale: 1.30 },
+        { hNorm: 0.716, count: 5,  scale: 1.18 },
+        { hNorm: 0.838, count: 3,  scale: 1.05 }
+      ];
+
+      (function populateRedStoolTree() {
+        const hitGeo = new THREE.BoxGeometry(0.38, 0.50, 0.38);
+        const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+        const dummyObj = new THREE.Object3D();
+        let globalIdx = 0;
+
+        STOOL_TIERS.forEach((tier, tierIdx) => {
+          const yTree = TREE_BASE_Y + tier.hNorm * TREE_HEIGHT + 0.28;
+          const coneRadius = TREE_BASE_RADIUS * Math.pow(1.0 - tier.hNorm, 0.88) * 0.93 + 0.11;
+          const tierPhase = (tierIdx % 2) * (Math.PI / tier.count);
+
+          for (let k = 0; k < tier.count; k++) {
+            const idx = globalIdx++;
+            const theta = (k / tier.count) * Math.PI * 2.0 + tierPhase;
+            const sinT = Math.sin(theta);
+            const cosT = Math.cos(theta);
+
+            // 1. Video-Authentic Branch-Hung Slot & Hand-Hung Asymmetrical Orientation:
+            //    Back legs hook onto pine branches so lower tiers hang nearly vertical (-9 deg) and upper tiers lean (-14 deg),
+            //    with natural roll tilt, 3/4 yaw variation, and 90° face alternation (showing both Arch & Ribbed-Trapezoid faces!)
+            const hangJitterY = Math.sin(idx * 2.71) * 0.048;
+            const hangSlot = new THREE.Vector3(sinT * coneRadius, yTree + hangJitterY, cosT * coneRadius);
+
+            const faceQuarterTurn = (idx % 2) * (Math.PI * 0.5);
+            const organicRollZ = ((idx % 3 === 0 ? 1 : -1) * (0.07 + (idx * 17 % 11) * 0.016));
+            const basePitch = -0.14 - tier.hNorm * 0.14;
+            const organicPitchX = basePitch + Math.cos(idx * 1.9) * 0.055;
+            const organicYawOff = Math.sin(idx * 3.1) * 0.22;
+
+            dummyObj.position.set(0, 0, 0);
+            dummyObj.rotation.set(0, 0, 0);
+            dummyObj.rotateY(theta + organicYawOff);
+            dummyObj.rotateX(organicPitchX);
+            dummyObj.rotateZ(organicRollZ);
+            dummyObj.rotateY(faceQuarterTurn);
+            const hangQuat = dummyObj.quaternion.clone();
+
+            // 2. Architectural Museum Grid Slot & Symmetric Quaternion
+            const neatSlot = new THREE.Vector3(sinT * (coneRadius + 0.02), yTree, cosT * (coneRadius + 0.02));
+            dummyObj.rotation.set(0, 0, 0);
+            dummyObj.rotateY(theta);
+            dummyObj.rotateX(-0.22);
+            const neatQuat = dummyObj.quaternion.clone();
+
+            // 3. Cantonese Night-Market Nested Stool Stacks on the Red Plinth (6 neat stacks!)
+            const stackGroupIdx = idx % 6;
+            const posInStack = Math.floor(idx / 6);
+            const stackAng = (stackGroupIdx / 6) * Math.PI * 2.0 + 0.35;
+            const stackRadius = 3.12;
+            const stackScale = 1.42;
+            const stackY = 0.065 + 0.465 * stackScale + posInStack * 0.105;
+            const stackSlot = new THREE.Vector3(
+              Math.sin(stackAng) * stackRadius,
+              stackY,
+              Math.cos(stackAng) * stackRadius
+            );
+            dummyObj.rotation.set(0, 0, 0);
+            dummyObj.rotateY(stackAng + posInStack * 0.045);
+            const stackQuat = dummyObj.quaternion.clone();
+
+            const anchor = new THREE.Group();
+            anchor.position.copy(stackSlot);
+            anchor.quaternion.copy(hangQuat);
+            anchor.visible = false;
+            treeGroup.add(anchor);
+
+            const swingPivot = new THREE.Group();
+            anchor.add(swingPivot);
+
+            const stoolMesh = new THREE.Mesh(mergedRedStoolGeo, stoolLacquerMat);
+            swingPivot.add(stoolMesh);
+
+            const hitMesh = new THREE.Mesh(hitGeo, hitMat);
+            hitMesh.position.y = -0.23;
+            swingPivot.add(hitMesh);
+
+            // Subtle reflection glow on the mirror floor for the lowest two tiers
+            let mirrorGlow = null;
+            if (tierIdx <= 1) {
+              mirrorGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: warmGlowTex,
+                color: 0xff2e38,
+                transparent: true,
+                opacity: 0.0,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+              }));
+              mirrorGlow.position.set(hangSlot.x, hangSlot.y * 0.65, hangSlot.z);
+              mirrorGlow.scale.set(0.95, 0.95, 1);
+              mirrorGroup.add(mirrorGlow);
+            }
+
+            const stoolItem = {
+              index: idx,
+              tierIdx,
+              heightNorm: tier.hNorm,
+              baseScale: tier.scale,
+              stackScale,
+              anchor,
+              swingPivot,
+              stoolMesh,
+              mirrorGlow,
+              hangSlot,
+              neatSlot,
+              stackSlot,
+              hangQuat,
+              neatQuat,
+              stackQuat,
+              curPos: stackSlot.clone(),
+              curQuat: hangQuat.clone(),
+              curScale: 0.001,
+              angX: 0,
+              angZ: 0,
+              velX: 0,
+              velZ: 0,
+              hopOffset: 0,
+              hopVel: 0,
+              spinAngle: 0,
+              spinTarget: 0
+            };
+            hitMesh.userData.redStool = stoolItem;
+            redStoolHitMeshes.push(hitMesh);
+            redStools.push(stoolItem);
+          }
+        });
+      })();
+
+      // =========================================================================
       // 14. Spatial State, Spring Physics & MediaPipe Webcam Hand-Gesture Engine
       // =========================================================================
       const OVERTURE_DURATION = 28.0;
@@ -5322,6 +6430,13 @@
         vortex: 0.0,
         targetVortex: 0.0,
         vortexVel: 0.0,
+
+        stoolMode: 0.0,
+        targetStoolMode: 0.0,
+        stoolModeVel: 0.0,
+        stoolPose: 'hang', // 'hang' | 'neat' | 'stack'
+        stoolLightMood: 0, // 0: 暖金中庭, 1: 美术馆白, 2: 港夜霓虹
+        stoolTapCombo: 0,
 
         weatherMode: 0, // 0: snow, 1: petals, 2: fireflies, 3: blizzard
         snowGlobeEnabled: false,
@@ -5444,10 +6559,70 @@
         state.hasUserInteracted = true;
       }
 
+      const MODE_EDITORIAL_LABELS = {
+        tree:    { eyebrow: 'SPATIAL EDITION', title: '极光星尘树' },
+        heart:   { eyebrow: '68 BPM PULSE',    title: '心动星云' },
+        scatter: { eyebrow: 'MIRROR LAKE',     title: '星瓣散落' },
+        nebula:  { eyebrow: 'MEMORY GALLERY',  title: '漫天星海' },
+        vortex:  { eyebrow: 'TWIN ORBIT',      title: '双星星环' },
+        stools:  { eyebrow: 'CANTON POP ART',  title: '岭南红胶凳树' }
+      };
+
       function syncSpatialModeUI() {
         document.querySelectorAll('.spatial-mode-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.mode === state.spatialMode);
         });
+        const isStools = state.spatialMode === 'stools';
+        document.body.classList.toggle('stool-edition', isStools);
+        const meta = MODE_EDITORIAL_LABELS[state.spatialMode] || MODE_EDITORIAL_LABELS.tree;
+        const eyebrowEl = document.getElementById('islandEyebrow');
+        const titleEl = document.getElementById('islandModeTitle');
+        if (eyebrowEl) eyebrowEl.textContent = meta.eyebrow;
+        if (titleEl) titleEl.textContent = meta.title;
+      }
+
+      function triggerRedStoolDominoWave() {
+        redStools.forEach((st, idx) => {
+          setTimeout(() => {
+            st.hopVel = 2.65;
+            st.velX += (idx % 2 === 0 ? 1 : -1) * 3.8;
+            st.velZ += 3.2;
+            if (idx % 3 === 0) {
+              SoundEngine.playStoolMarimba(st.heightNorm, 0.095);
+            }
+          }, idx * 24);
+        });
+        triggerIceRipple(0, 0, 1.25);
+      }
+
+      function setStoolPose(pose) {
+        state.stoolPose = pose;
+        document.querySelectorAll('.stool-pose-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.stoolPose === pose);
+        });
+        if (pose === 'stack') {
+          SoundEngine.playScatterCascade();
+          triggerIceRipple(0, 0, 1.15);
+        } else if (pose === 'neat') {
+          triggerRedStoolDominoWave();
+        } else {
+          SoundEngine.playStoolAssembleChord();
+          triggerIceRipple(0, 0, 1.10);
+        }
+      }
+
+      const STOOL_LIGHT_MOODS = [
+        { label: '暖金中庭', keyHex: 0xfff3e0, keyInt: 2.35, warmHex: 0xffb44c, warmInt: 2.45, rimHex: 0xffd29e, rimInt: 1.35 },
+        { label: '美术馆白', keyHex: 0xffffff, keyInt: 2.75, warmHex: 0xffe8d6, warmInt: 1.25, rimHex: 0xe6f0ff, rimInt: 1.65 },
+        { label: '港夜霓虹', keyHex: 0xffe6f2, keyInt: 2.05, warmHex: 0xff2a6d, warmInt: 2.85, rimHex: 0x05d9e8, rimInt: 2.10 }
+      ];
+
+      function cycleStoolLightMood() {
+        state.stoolLightMood = (state.stoolLightMood + 1) % STOOL_LIGHT_MOODS.length;
+        const mood = STOOL_LIGHT_MOODS[state.stoolLightMood];
+        const lbl = document.getElementById('stoolLightLabel');
+        if (lbl) lbl.textContent = mood.label;
+        SoundEngine.playStoolMarimba(0.35 + state.stoolLightMood * 0.28, 0.12);
       }
 
       function setSpatialMode(mode, silentAudio = false) {
@@ -5462,6 +6637,14 @@
         state.targetScatter = mode === 'scatter' ? 1.0 : 0.0;
         state.targetDispersion = mode === 'nebula' ? 1.0 : 0.0;
         state.targetVortex = mode === 'vortex' ? 1.0 : 0.0;
+        state.targetStoolMode = mode === 'stools' ? 1.0 : 0.0;
+
+        if (mode === 'stools' && prevMode !== 'stools' && state.stoolPose === 'stack') {
+          state.stoolPose = 'hang';
+          document.querySelectorAll('.stool-pose-btn').forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.stoolPose === 'hang');
+          });
+        }
 
         if (mode !== 'nebula' && mode !== 'heart') {
           setFocusedMemoryCard(null);
@@ -5471,6 +6654,13 @@
           if (mode === 'tree') {
             SoundEngine.playGalaxyConverge();
             triggerIceRipple(0, 0, 1.08);
+          } else if (mode === 'stools') {
+            SoundEngine.playStoolAssembleChord();
+            triggerIceRipple(0, 0, 1.28);
+            redStools.forEach((st, idx) => {
+              st.hopVel = 1.6 + (idx % 4) * 0.25;
+              st.velZ = (idx % 2 === 0 ? 1 : -1) * 2.2;
+            });
           } else if (mode === 'heart') {
             SoundEngine.playHeartBloomChord();
             state.targetAuroraBoost = 0.72;
@@ -5837,6 +7027,9 @@
       }
 
       function triggerStarResonance() {
+        if (state.stoolMode > 0.45) {
+          triggerRedStoolDominoWave();
+        }
         state.pulseActive = true;
         state.pulseProgress = 1.06;
         state.targetAuroraBoost = 1.0;
@@ -6219,7 +7412,7 @@
         closeCardStudio();
 
         // Rotate tree smoothly so the newly hung card faces the viewer!
-        if (state.spatialMode !== 'tree') setSpatialMode('tree', true);
+        if (state.spatialMode !== 'tree' && state.spatialMode !== 'stools') setSpatialMode('tree', true);
         const slotAngle = Math.atan2(entry.treeSlot.x, entry.treeSlot.z);
         state.yaw = -slotAngle;
         state.yawVel = 0.0012;
@@ -6440,6 +7633,7 @@
       function applyOvertureChoreography(t, allowOneShotEvents) {
         state.targetDispersion = 0.0;
         state.targetVortex = 0.0;
+        state.targetStoolMode = 0.0;
 
         if (t < 5.2) {
           const p = t / 5.2;
@@ -6557,6 +7751,65 @@
         });
       });
 
+      const installationIslandEl = document.getElementById('installationIsland');
+      const islandOrbBtn = document.getElementById('islandOrbBtn');
+      const islandFoldBtn = document.getElementById('islandFoldBtn');
+
+      function setIslandCollapsed(collapsedFlag) {
+        const nextCollapsed = typeof collapsedFlag === 'boolean'
+          ? collapsedFlag
+          : !installationIslandEl.classList.contains('collapsed');
+        installationIslandEl.classList.toggle('collapsed', nextCollapsed);
+        islandOrbBtn.setAttribute('aria-expanded', String(!nextCollapsed));
+        SoundEngine.playCelesta(nextCollapsed ? 3 : 6, 0.065, 1.5);
+      }
+
+      islandOrbBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        markUserInteracted();
+        setIslandCollapsed();
+      });
+
+      islandFoldBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        markUserInteracted();
+        setIslandCollapsed(true);
+      });
+
+      installationIslandEl.addEventListener('click', (e) => {
+        if (installationIslandEl.classList.contains('collapsed')) {
+          e.stopPropagation();
+          markUserInteracted();
+          setIslandCollapsed(false);
+        }
+      });
+
+      document.getElementById('islandQuickStoolBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        markUserInteracted();
+        setSpatialMode('stools');
+      });
+
+      document.querySelectorAll('.stool-pose-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          markUserInteracted();
+          setStoolPose(btn.dataset.stoolPose);
+        });
+      });
+
+      document.getElementById('stoolWaveBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        markUserInteracted();
+        triggerRedStoolDominoWave();
+      });
+
+      document.getElementById('stoolLightBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        markUserInteracted();
+        cycleStoolLightMood();
+      });
+
       overturePlayBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         markUserInteracted();
@@ -6620,7 +7873,7 @@
         globeToggleBtn.classList.toggle('toggled', state.snowGlobeEnabled);
         SoundEngine.playGlassDomeChime(state.snowGlobeEnabled);
         if (state.snowGlobeEnabled) {
-          if (state.spatialMode !== 'tree' && state.spatialMode !== 'heart') setSpatialMode('tree', true);
+          if (state.spatialMode !== 'tree' && state.spatialMode !== 'heart' && state.spatialMode !== 'stools') setSpatialMode('tree', true);
           activateCrystalBlizzard();
           triggerIceRipple(0, 0, 1.15);
         }
@@ -6800,13 +8053,14 @@
         cvs.height = outH;
         const ctx = cvs.getContext('2d');
 
+        const isStoolPoster = state.stoolMode > 0.5;
         const bg = ctx.createLinearGradient(0, 0, 0, outH);
-        bg.addColorStop(0, '#2c223c');
-        bg.addColorStop(1, '#1a1426');
+        bg.addColorStop(0, isStoolPoster ? '#181c1a' : '#2c223c');
+        bg.addColorStop(1, isStoolPoster ? '#0e1012' : '#1a1426');
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, outW, outH);
 
-        ctx.strokeStyle = 'rgba(255, 218, 232, 0.48)';
+        ctx.strokeStyle = isStoolPoster ? 'rgba(228, 42, 52, 0.62)' : 'rgba(255, 218, 232, 0.48)';
         ctx.lineWidth = 1.8;
         ctx.strokeRect(18, 18, outW - 36, outH - 36);
 
@@ -6902,6 +8156,9 @@
         } else if (e.key === '5' || e.key === 'v' || e.key === 'V') {
           markUserInteracted();
           setSpatialMode(state.spatialMode === 'vortex' ? 'tree' : 'vortex');
+        } else if (e.key === '6' || e.key === 'r' || e.key === 'R') {
+          markUserInteracted();
+          setSpatialMode(state.spatialMode === 'stools' ? 'tree' : 'stools');
         } else if (e.key === 'n' || e.key === 'N') {
           openCardStudio();
         } else if (e.key === 'o' || e.key === 'O') {
@@ -7122,10 +8379,19 @@
         }
 
         raycaster.setFromCamera(pointerNDC, camera);
-        const hits = raycaster.intersectObjects([starHitSphere, ...greetingCardHitMeshes, ...memoryHitMeshes, ...giftHitMeshes, ...ornamentHitMeshes], false);
+        const stoolRaycastPool = state.stoolMode > 0.25 ? redStoolHitMeshes : [];
+        const hits = raycaster.intersectObjects([starHitSphere, ...stoolRaycastPool, ...greetingCardHitMeshes, ...memoryHitMeshes, ...giftHitMeshes, ...ornamentHitMeshes], false);
         if (hits.length > 0) {
           container.classList.add('hovering-interactive');
           const hitObj = hits[0].object;
+          const hitStool = hitObj.userData.redStool;
+          if (hitStool && hitStool !== lastHoveredOrnament && state.stoolMode > 0.35) {
+            lastHoveredOrnament = hitStool;
+            hitStool.velX += (Math.random() - 0.5) * 3.4;
+            hitStool.velZ += (Math.random() < 0.5 ? 1 : -1) * 3.2;
+            hitStool.hopVel = Math.max(hitStool.hopVel, 1.15);
+            SoundEngine.playStoolMarimba(hitStool.heightNorm, 0.085);
+          }
           const orn = hitObj.userData.ornament;
           if (orn && orn !== lastHoveredOrnament && state.growth > orn.heightNorm) {
             lastHoveredOrnament = orn;
@@ -7175,6 +8441,29 @@
           markUserInteracted();
           updatePointerNDC(e.clientX, e.clientY);
           raycaster.setFromCamera(pointerNDC, camera);
+
+          // 0S. Clicking any 3D Red Plastic Stool triggers a playful 360° flip-bounce & marimba riff!
+          if (state.stoolMode > 0.35) {
+            const stoolHits = raycaster.intersectObjects(redStoolHitMeshes, false);
+            if (stoolHits.length > 0) {
+              const st = stoolHits[0].object.userData.redStool;
+              if (st) {
+                st.spinTarget += Math.PI * 2.0;
+                st.hopVel = 3.1;
+                st.velX += (Math.random() - 0.5) * 5.2;
+                st.velZ += (Math.random() < 0.5 ? 1 : -1) * 4.6;
+                const wp = new THREE.Vector3();
+                st.anchor.getWorldPosition(wp);
+                spawnEmberBurst(wp, 26, true);
+                SoundEngine.playStoolMarimba(st.heightNorm, 0.14);
+                state.stoolTapCombo += 1;
+                if (state.stoolTapCombo % 6 === 0) {
+                  triggerRedStoolDominoWave();
+                }
+                return;
+              }
+            }
+          }
 
           // 0A. Clicking any 3D Wax-Sealed Greeting Card on the tree unfolds it!
           const gCardHits = raycaster.intersectObjects(greetingCardHitMeshes, false);
@@ -7529,6 +8818,10 @@
         state.vortexVel += vAcc * dt;
         state.vortex = Math.max(0.0, Math.min(1.0, state.vortex + state.vortexVel * dt));
 
+        const stModeAcc = (state.targetStoolMode - state.stoolMode) * 12.8 - state.stoolModeVel * 6.2;
+        state.stoolModeVel += stModeAcc * dt;
+        state.stoolMode = Math.max(0.0, Math.min(1.0, state.stoolMode + state.stoolModeVel * dt));
+
         if (state.gustActive) {
           state.gustWaveX += dt * 9.2;
           if (state.gustWaveX > 7.0) {
@@ -7569,20 +8862,27 @@
         const nonTreeBlend = Math.max(Math.max(hrt, disp), Math.max(scat, vort));
         const g = state.growth;
 
-        const showGreeting = (g > 0.84 || hrt > 0.60 || scat > 0.65 || vort > 0.65 || disp > 0.65) &&
+        const showGreeting = (g > 0.84 || hrt > 0.60 || scat > 0.65 || vort > 0.65 || disp > 0.65 || state.stoolMode > 0.55) &&
                              (!state.autoIntroActive || state.introElapsed > 23.6);
         merryTitle.classList.toggle('visible', showGreeting);
         merryTitle.classList.toggle('soft-dim', Boolean(state.focusedCard));
 
-        // --- C. Smooth Airy Dusk Sky & Couture Palette Crossfade ---
+        // --- C. Smooth Airy Dusk Sky & Couture Palette Crossfade (+ Atrium Dusk in Stool Mode) ---
+        const stm = state.stoolMode;
         const targetTheme = AURORA_THEMES[currentThemeIdx];
-        const palLerp = Math.min(1, dt * 2.2);
-        curAuroraA.lerp(targetTheme.colA, palLerp);
-        curAuroraB.lerp(targetTheme.colB, palLerp);
+        const palLerp = Math.min(1, dt * 2.4);
+        tmpVecA.copy(targetTheme.skyHorizon).lerp(new THREE.Vector3(0.24, 0.17, 0.14), stm * 0.78);
+        curSkyHorizon.lerp(tmpVecA, palLerp);
+        tmpVecA.copy(targetTheme.skyMid).lerp(new THREE.Vector3(0.085, 0.105, 0.125), stm * 0.82);
+        curSkyMid.lerp(tmpVecA, palLerp);
+        tmpVecA.copy(targetTheme.skyZenith).lerp(new THREE.Vector3(0.038, 0.048, 0.068), stm * 0.82);
+        curSkyZenith.lerp(tmpVecA, palLerp);
+
+        tmpVecA.copy(targetTheme.colA).lerp(new THREE.Vector3(0.95, 0.68, 0.34), stm * 0.72);
+        curAuroraA.lerp(tmpVecA, palLerp);
+        tmpVecA.copy(targetTheme.colB).lerp(new THREE.Vector3(0.88, 0.22, 0.24), stm * 0.65);
+        curAuroraB.lerp(tmpVecA, palLerp);
         curAuroraC.lerp(targetTheme.colC, palLerp);
-        curSkyHorizon.lerp(targetTheme.skyHorizon, palLerp);
-        curSkyMid.lerp(targetTheme.skyMid, palLerp);
-        curSkyZenith.lerp(targetTheme.skyZenith, palLerp);
         curTreeTint.lerp(targetTheme.treeTint, palLerp);
 
         // --- D. Camera Orbit & Lenses ---
@@ -7602,7 +8902,7 @@
         const useOvertureCam = state.autoIntroActive || state.isScrubbingTimeline;
         const desiredDistOff = useOvertureCam
           ? state.overtureDistOff
-          : (activeLens.distOff - disp * 1.95 - hrt * 1.45 - vort * 1.15 + scat * 0.65 + state.globeAlpha * 0.55);
+          : (activeLens.distOff - disp * 1.95 - hrt * 1.45 - vort * 1.15 + scat * 0.65 + stm * 0.75 + state.globeAlpha * 0.55);
         const desiredCamY = useOvertureCam
           ? state.overtureCamY
           : (activeLens.camY - scat * 1.05 + hrt * 0.32);
@@ -7697,7 +8997,7 @@
         state.doubleHelixAlpha += (state.targetDoubleHelixAlpha - state.doubleHelixAlpha) * Math.min(1, dt * 2.4);
         state.snowFlurry += (state.targetSnowFlurry - state.snowFlurry) * Math.min(1, dt * 2.0);
 
-        const ribbonFade = Math.pow(Math.max(0.0, 1.0 - nonTreeBlend * 1.18), 1.6);
+        const ribbonFade = Math.pow(Math.max(0.0, 1.0 - Math.max(nonTreeBlend * 1.18, stm * 0.82)), 1.6);
         ribbonCore.material.uniforms.uTime.value = elapsed;
         ribbonCore.material.uniforms.uGrowth.value = g;
         ribbonCore.material.uniforms.uPulseHeight.value = state.pulseProgress;
@@ -7769,7 +9069,8 @@
           const orn = interactiveOrnaments[i];
           const unlocked = (g > orn.heightNorm + 0.02 || nonTreeBlend > 0.1) ? 1.0 : 0.0;
           orn.scaleCur += (unlocked - orn.scaleCur) * Math.min(1, dt * 8.5);
-          const sc = orn.scaleCur * (1.0 + (disp + vort + hrt * 0.6) * 0.20 - scat * 0.12) * (1.0 - state.focusDim * 0.25);
+          const stoolOrnKeep = orn.kind === 'jewel' ? (1.0 - stm * 0.26) : (1.0 - stm * 0.72);
+          const sc = orn.scaleCur * (1.0 + (disp + vort + hrt * 0.6) * 0.20 - scat * 0.12) * (1.0 - state.focusDim * 0.25) * stoolOrnKeep;
           orn.anchor.visible = sc > 0.01;
 
           orn.anchor.position.copy(orn.treePos);
@@ -7888,7 +9189,7 @@
 
           // Scale: miniature golden locket on tree (0.21) -> floating gallery frame in nebula (0.58) -> hero focus (1.68)
           const nonFocusDim = (state.focusedCard && !isFocused) ? 0.68 : 1.0;
-          const baseScale = unlocked * (0.21 + Math.max(hrt, Math.max(disp, vort)) * 0.36 + scat * 0.18) * nonFocusDim;
+          const baseScale = unlocked * (0.21 + Math.max(hrt, Math.max(disp, vort)) * 0.36 + scat * 0.18) * nonFocusDim * (1.0 - stm * 0.92);
           const targetScale = baseScale * (1.0 - card.focusAmt) + 1.68 * card.focusAmt;
           card.curScale += (targetScale - card.curScale) * Math.min(1, dt * 8.5);
           card.root.scale.setScalar(Math.max(0.001, card.curScale));
@@ -8049,6 +9350,112 @@
           wl.mirrorGlow.material.opacity = fade * Math.max(0, 0.36 - wl.group.position.y * 0.028);
         }
 
+        // --- J2. Canton Red-Stool Installation Choreography, Pendulum Physics & Studio Lighting ---
+        const showStoolInstallation = stm > 0.008;
+        stoolPineCoreGroup.visible = showStoolInstallation;
+        stoolPlinthGroup.visible = showStoolInstallation;
+
+        if (showStoolInstallation) {
+          const coreEase = smoothstepJS(0.0, 0.85, stm);
+          stoolPineCoreGroup.scale.set(coreEase, 0.25 + 0.75 * coreEase, coreEase);
+          stoolPlinthGroup.scale.set(coreEase, 1.0, coreEase);
+          stoolPlinthGroup.position.y = -(1.0 - coreEase) * 0.25;
+
+          const lightMood = STOOL_LIGHT_MOODS[state.stoolLightMood];
+          stoolKeyLight.color.setHex(lightMood.keyHex);
+          stoolKeyLight.intensity = lightMood.keyInt * stm;
+          stoolAtriumWarmLight.color.setHex(lightMood.warmHex);
+          stoolAtriumWarmLight.intensity = lightMood.warmInt * stm;
+          stoolRimLight.color.setHex(lightMood.rimHex);
+          stoolRimLight.intensity = lightMood.rimInt * stm;
+
+          for (let i = 0; i < redStools.length; i++) {
+            const st = redStools[i];
+            const tierStagger = st.heightNorm * 0.28 + (i % 5) * 0.025;
+            const localReveal = smoothstepJS(tierStagger * 0.55, 1.0 - tierStagger * 0.25, stm);
+
+            if (localReveal <= 0.004) {
+              st.anchor.visible = false;
+              if (st.mirrorGlow) st.mirrorGlow.visible = false;
+              continue;
+            }
+            st.anchor.visible = true;
+
+            // Target slot & orientation based on Apple Segmented Posture ('hang' | 'neat' | 'stack')
+            let targetSlot = st.hangSlot;
+            let targetQuat = st.hangQuat;
+            let poseScale = st.baseScale;
+
+            if (state.stoolPose === 'neat') {
+              targetSlot = st.neatSlot;
+              targetQuat = st.neatQuat;
+            } else if (state.stoolPose === 'stack') {
+              targetSlot = st.stackSlot;
+              targetQuat = st.stackQuat;
+              poseScale = st.stackScale;
+            }
+
+            // Smooth spring flight between poses & subtle wind sway on branches
+            const posLerp = Math.min(1, dt * (6.2 + (1.0 - st.heightNorm) * 2.4));
+            tmpVecA.copy(targetSlot);
+            if (state.stoolPose !== 'stack') {
+              const gentleBreath = Math.sin(elapsed * 1.45 + i * 0.65) * 0.022;
+              tmpVecA.y += gentleBreath;
+            }
+            // Entry arc from plinth stack when transitioning into Stool Mode
+            tmpDesiredPos.lerpVectors(st.stackSlot, tmpVecA, localReveal);
+            st.curPos.lerp(tmpDesiredPos, posLerp);
+
+            // Hop impulse decay
+            const hopAcc = -st.hopOffset * 42.0 - st.hopVel * 6.5;
+            st.hopVel += hopAcc * dt;
+            st.hopOffset = Math.max(-0.08, Math.min(0.45, st.hopOffset + st.hopVel * dt));
+
+            st.anchor.position.copy(st.curPos);
+            st.anchor.position.y += st.hopOffset;
+            // Radial pop outward during hop
+            if (Math.abs(st.hopOffset) > 0.002 && state.stoolPose !== 'stack') {
+              tmpVecB.set(st.curPos.x, 0, st.curPos.z).normalize();
+              st.anchor.position.addScaledVector(tmpVecB, st.hopOffset * 0.55);
+            }
+
+            st.curQuat.slerp(targetQuat, Math.min(1, dt * 7.2));
+            st.anchor.quaternion.copy(st.curQuat);
+
+            // Tactile branch pendulum swing + 360° click flip
+            const windTorque = state.stoolPose === 'stack'
+              ? 0.0
+              : Math.sin(elapsed * (1.25 + effectiveWind) + i * 0.9) * (0.14 + effectiveWind * 0.55);
+            const swAccX = -st.angX * 26.0 - st.velX * 3.8;
+            const swAccZ = -st.angZ * 26.0 - st.velZ * 3.8 + spinImpulse * 0.95 + windTorque;
+            st.velX += swAccX * dt;
+            st.velZ += swAccZ * dt;
+            st.angX = Math.max(-0.48, Math.min(0.48, st.angX + st.velX * dt));
+            st.angZ = Math.max(-0.48, Math.min(0.48, st.angZ + st.velZ * dt));
+
+            st.spinAngle += (st.spinTarget - st.spinAngle) * Math.min(1, dt * 8.5);
+            st.swingPivot.rotation.set(st.angX, st.spinAngle, st.angZ);
+
+            const targetSc = poseScale * localReveal;
+            st.curScale += (targetSc - st.curScale) * Math.min(1, dt * 9.0);
+            st.anchor.scale.setScalar(Math.max(0.001, st.curScale));
+
+            if (st.mirrorGlow) {
+              st.mirrorGlow.visible = true;
+              st.mirrorGlow.position.set(st.anchor.position.x, Math.max(0.2, st.anchor.position.y * 0.65), st.anchor.position.z);
+              st.mirrorGlow.material.opacity = 0.24 * localReveal;
+            }
+          }
+        } else {
+          stoolKeyLight.intensity = 0.0;
+          stoolAtriumWarmLight.intensity = 0.0;
+          stoolRimLight.intensity = 0.0;
+          for (let i = 0; i < redStools.length; i++) {
+            if (redStools[i].anchor.visible) redStools[i].anchor.visible = false;
+            if (redStools[i].mirrorGlow && redStools[i].mirrorGlow.visible) redStools[i].mirrorGlow.visible = false;
+          }
+        }
+
         // --- K. Sync Shader Uniforms & Render ---
         const skyExpand = Math.max(hrt * 0.65, Math.max(disp, vort * 0.85));
         skyUniforms.uTime.value = elapsed;
@@ -8066,6 +9473,7 @@
         iceUniforms.uTime.value = elapsed;
         iceUniforms.uGrowth.value = Math.max(g, Math.max(scat * 0.85, hrt * 0.9));
         iceUniforms.uDispersion.value = skyExpand;
+        iceUniforms.uStoolMode.value = stm;
         iceUniforms.uPulseWave.value = state.auroraBoost + scat * 0.28 + state.starMagnetPower * 0.35 + lakeBeat;
 
         iceRings.material.uniforms.uTime.value = elapsed;
@@ -8078,12 +9486,13 @@
         foliageUniforms.uDispersion.value = disp;
         foliageUniforms.uScatter.value = scat;
         foliageUniforms.uVortex.value = vort;
+        foliageUniforms.uStoolMode.value = stm;
         foliageUniforms.uFocusDim.value = state.focusDim;
         foliageUniforms.uPulseHeight.value = state.pulseProgress;
 
         cascadeUniforms.uTime.value = elapsed;
         cascadeUniforms.uGrowth.value = g;
-        cascadeUniforms.uTreeModeMask.value = Math.max(0.0, 1.0 - nonTreeBlend * 1.25);
+        cascadeUniforms.uTreeModeMask.value = Math.max(0.0, 1.0 - Math.max(nonTreeBlend * 1.25, stm * 0.85));
 
         gustMat.uniforms.uTime.value = elapsed;
         emberMat.uniforms.uTime.value = elapsed;
