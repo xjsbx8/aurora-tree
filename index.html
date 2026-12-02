@@ -888,12 +888,252 @@
       stroke-linejoin: round;
     }
 
+    body.stool-edition #greetingOverlay {
+      bottom: clamp(114px, 14.2vh, 146px);
+      transition: bottom 0.55s var(--ease-silk), opacity 0.45s var(--ease-silk), transform 0.55s var(--ease-silk);
+    }
+
     body.stool-edition #merryTitle.visible {
       color: rgba(255, 250, 242, 0.98);
       text-shadow:
         0 0 28px rgba(255, 210, 142, 0.48),
         0 0 58px rgba(225, 28, 38, 0.30),
         0 4px 18px rgba(10, 16, 14, 0.62);
+    }
+
+    body.stool-edition.gather-active #merryTitle.visible {
+      transform: translateY(4px) scale(0.84);
+      opacity: 0.78;
+    }
+
+    body.stool-edition.sit-pov-active #greetingOverlay {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px) scale(0.9);
+    }
+
+    #stoolGatherIslandBtn.active {
+      background: linear-gradient(135deg, rgba(255, 184, 77, 0.92), rgba(232, 93, 36, 0.92));
+      border-color: rgba(255, 232, 185, 0.65);
+      color: #1f0d06;
+      box-shadow: 0 0 16px rgba(255, 166, 62, 0.48);
+    }
+
+    /* Apple 2007 Tribute: Optical "Slide to Gather" & Midnight Hearth Concierge Capsule */
+    #gatherDockOverlay {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(66px, 8.6vh, 88px);
+      transform: translate3d(-50%, 14px, 0) scale(0.94);
+      z-index: 14;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.5s var(--ease-silk),
+        transform 0.55s var(--ease-spring);
+    }
+
+    body.stool-edition #gatherDockOverlay {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
+    body.zen-idle #gatherDockOverlay:not(:hover) {
+      opacity: 0.52;
+    }
+
+    #slideToGatherTrack {
+      position: relative;
+      width: min(86vw, 276px);
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(22, 18, 22, 0.66);
+      border: 1px solid rgba(255, 218, 192, 0.28);
+      box-shadow:
+        0 14px 36px rgba(4, 3, 10, 0.55),
+        0 0 26px rgba(255, 168, 76, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      cursor: pointer;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    body.stool-edition.gather-active #slideToGatherTrack {
+      display: none;
+    }
+
+    #slideToGatherFill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(228, 30, 42, 0.45), rgba(255, 178, 72, 0.42));
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    #slideToGatherThumb {
+      position: relative;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #ff5864 0%, #d81622 60%, #a80c16 100%);
+      box-shadow:
+        0 3px 12px rgba(228, 26, 38, 0.58),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.48);
+      color: #fffaf5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: grab;
+      will-change: transform;
+      transition: box-shadow 0.25s var(--ease-apple);
+    }
+
+    #slideToGatherThumb:active {
+      cursor: grabbing;
+      box-shadow:
+        0 0 20px rgba(255, 174, 72, 0.78),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    #slideToGatherThumb svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .slide-shimmer-label {
+      position: absolute;
+      left: 42px;
+      right: 14px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+      background: linear-gradient(
+        102deg,
+        rgba(255, 232, 218, 0.36) 0%,
+        rgba(255, 232, 218, 0.36) 36%,
+        rgba(255, 252, 244, 0.98) 50%,
+        rgba(255, 216, 148, 0.92) 56%,
+        rgba(255, 232, 218, 0.36) 70%,
+        rgba(255, 232, 218, 0.36) 100%
+      );
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: appleSlideShimmer 2.9s infinite linear;
+    }
+
+    @keyframes appleSlideShimmer {
+      0%   { background-position: 120% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    /* Active Midnight Dai Pai Dong Hearth Concierge Pill */
+    #gatherConciergeBar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 999px;
+      background: rgba(28, 20, 18, 0.70);
+      border: 1px solid rgba(255, 198, 128, 0.38);
+      box-shadow:
+        0 16px 42px rgba(6, 4, 10, 0.62),
+        0 0 32px rgba(255, 162, 60, 0.22),
+        inset 0 1px 0 rgba(255, 244, 222, 0.28);
+      backdrop-filter: blur(30px) saturate(185%);
+      -webkit-backdrop-filter: blur(30px) saturate(185%);
+      animation: islandReveal 0.45s var(--ease-spring) both;
+      max-width: calc(100vw - 20px);
+    }
+
+    body.stool-edition.gather-active #gatherConciergeBar {
+      display: inline-flex;
+    }
+
+    .hearth-pill-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 224, 182, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 246, 236, 0.94);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.28s var(--ease-spring), background 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple);
+    }
+
+    .hearth-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 220, 168, 0.52);
+      transform: scale(1.04);
+    }
+
+    .hearth-pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hearth-pill-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hearth-pill-btn.amber-active {
+      background: linear-gradient(135deg, #ffd27d 0%, #f28b30 100%);
+      color: #241004;
+      border-color: transparent;
+      box-shadow: 0 0 20px rgba(255, 176, 72, 0.55);
+    }
+
+    .hearth-seat-meter {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(255, 214, 156, 0.36);
+      background: rgba(255, 182, 78, 0.12);
+      color: #ffdfa8;
+      font-family: "JetBrains Mono", "SF Pro Display", sans-serif;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.28s var(--ease-apple), transform 0.28s var(--ease-spring);
+    }
+
+    .hearth-seat-meter:hover {
+      background: rgba(255, 182, 78, 0.24);
+      transform: scale(1.04);
     }
 
     @media (max-width: 760px) {
@@ -1934,6 +2174,14 @@
           <span>声浪</span>
         </button>
 
+        <button type="button" id="stoolGatherIslandBtn" class="stool-chip-action" title="撤除冷冰冰的护栏，召唤星夜大排档围炉声光圆桌">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3c2.8 3.2 4.2 5.8 4.2 8.2a4.2 4.2 0 1 1-8.4 0C7.8 8.8 9.2 6.2 12 3z"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+          <span>围炉开席</span>
+        </button>
+
         <button type="button" id="stoolLightBtn" class="stool-chip-action" title="切换展厅建筑光影氛围">
           <svg viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4"></circle>
@@ -2104,6 +2352,50 @@
       </button>
     </div>
   </aside>
+
+  <div id="gatherDockOverlay" aria-label="红胶凳星夜围炉互动舱">
+    <div id="slideToGatherTrack" role="button" tabindex="0" title="向右滑动（或轻点）撤除商场护栏，开启星夜围炉声光圆桌；也可直接从树上拖拽摘下一把红胶凳！">
+      <div id="slideToGatherFill"></div>
+      <div id="slideToGatherThumb">
+        <svg viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </div>
+      <span class="slide-shimmer-label" id="slideShimmerText">滑动撤栏 · 围炉开席</span>
+    </div>
+
+    <div id="gatherConciergeBar" role="toolbar" aria-label="星夜围炉控制台">
+      <button type="button" id="sitPovBtn" class="hearth-pill-btn" title="坐上48cm红胶凳，以第一视角隔着热茶仰望整棵圣诞树与漫天灯串">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="5" r="2.5"></circle>
+          <path d="M9 10h6l1.5 5H8.5L9 10z"></path>
+          <path d="M7 19h10"></path>
+        </svg>
+        <span id="sitPovLabel">落座仰望</span>
+      </button>
+
+      <button type="button" id="hearthSeatMeter" class="hearth-seat-meter" title="点击切换入座人数编制；也可直接点击场景中任意红胶凳或茶盏单独点亮/撤席">
+        <span id="hearthSeatCountText">4/12 入座</span>
+      </button>
+
+      <button type="button" id="cheersToastBtn" class="hearth-pill-btn" title="呼朋引伴12席全满，全桌碰杯奏响圣诞夜爵士合奏">
+        <svg viewBox="0 0 24 24">
+          <path d="M8 3h8l-1 9a3 3 0 0 1-6 0L8 3z"></path>
+          <line x1="12" y1="15" x2="12" y2="20"></line>
+          <line x1="8" y1="20" x2="16" y2="20"></line>
+        </svg>
+        <span>碰杯满座</span>
+      </button>
+
+      <button type="button" id="closeGatherBtn" class="hearth-pill-btn" title="收档谢客，将12把红胶凳重新飞挂回圣诞树枝头">
+        <svg viewBox="0 0 24 24">
+          <polyline points="17 11 12 6 7 11"></polyline>
+          <line x1="12" y1="6" x2="12" y2="18"></line>
+        </svg>
+        <span>收档挂树</span>
+      </button>
+    </div>
+  </div>
 
   <div id="greetingOverlay">
     <h1 id="merryTitle" title="点击题写专属心意">Merry Christmas</h1>
@@ -2663,6 +2955,100 @@
               this.lastChimeTime = 0;
               this.playStoolMarimba(tn, 0.11);
             }, idx * 58);
+          });
+        },
+
+        // 12-Seat Spatial Hearth Turntable Synthesizer (Fmaj9 -> Em9 -> Dm9 -> Cmaj9 Christmas Eve Waltz!)
+        playHearthSeatVoice(seatIdx, activeCount = 4, bypassThrottle = false) {
+          if (!this.enabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          if (!bypassThrottle && now - this.lastChimeTime < 0.018) return;
+          this.lastChimeTime = now;
+
+          const barIdx = Math.floor((seatIdx % 12) / 3); // 0..3
+          const beatInBar = seatIdx % 3;                 // 0 (Downbeat Bass+Rhodes), 1 (Celesta Arp), 2 (Porcelain Clink + Counter)
+
+          const HARMONY_BARS = [
+            { bass: 87.31,  chord: [220.00, 261.63, 329.63, 392.00], arp: 659.25, clink: 1318.51, marimba: 523.25 }, // Fmaj9
+            { bass: 82.41,  chord: [196.00, 246.94, 293.66, 369.99], arp: 587.33, clink: 1174.66, marimba: 493.88 }, // Em9
+            { bass: 73.42,  chord: [174.61, 220.00, 261.63, 329.63], arp: 523.25, clink: 1046.50, marimba: 440.00 }, // Dm9
+            { bass: 65.41,  chord: [164.81, 196.00, 246.94, 293.66], arp: 587.33, clink: 1567.98, marimba: 392.00 }  // Cmaj9
+          ];
+          const h = HARMONY_BARS[barIdx];
+          const gainScale = activeCount > 8 ? 0.82 : 1.0;
+
+          if (beatInBar === 0) {
+            // Warm Plucked Upright Acoustic Bass + Vintage Rhodes Electric Piano Chord
+            const bassOsc = this.ctx.createOscillator();
+            bassOsc.type = 'sine';
+            bassOsc.frequency.setValueAtTime(h.bass * 2.0, now);
+            bassOsc.frequency.exponentialRampToValueAtTime(h.bass, now + 0.045);
+
+            const bassEnv = this.ctx.createGain();
+            bassEnv.gain.setValueAtTime(0.0001, now);
+            bassEnv.gain.linearRampToValueAtTime(0.18 * gainScale, now + 0.012);
+            bassEnv.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+            bassOsc.connect(bassEnv);
+            bassEnv.connect(this.master);
+            bassOsc.start(now);
+            bassOsc.stop(now + 1.2);
+
+            h.chord.forEach((freq, cIdx) => {
+              const rhodes = this.ctx.createOscillator();
+              rhodes.type = cIdx % 2 === 0 ? 'sine' : 'triangle';
+              rhodes.frequency.setValueAtTime(freq, now + cIdx * 0.012);
+              const rEnv = this.ctx.createGain();
+              rEnv.gain.setValueAtTime(0.0001, now + cIdx * 0.012);
+              rEnv.gain.linearRampToValueAtTime(0.036 * gainScale, now + cIdx * 0.012 + 0.02);
+              rEnv.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+              rhodes.connect(rEnv);
+              rEnv.connect(this.master);
+              rEnv.connect(this.reverb);
+              rhodes.start(now + cIdx * 0.012);
+              rhodes.stop(now + 1.5);
+            });
+          } else if (beatInBar === 1) {
+            // Sparkling Christmas Celesta Melody + Octave Shimmer
+            this.playFreq(h.arp, 0.095 * gainScale, 1.65);
+            setTimeout(() => {
+              this.lastChimeTime = 0;
+              this.playFreq(h.arp * 1.5, 0.052 * gainScale, 1.35);
+            }, 95);
+          } else {
+            // Warm Porcelain Teacup Clink ("碰杯清音") + Hollow Red-Stool Marimba Counterpoint
+            const clink1 = this.ctx.createOscillator();
+            const clink2 = this.ctx.createOscillator();
+            clink1.type = 'sine';
+            clink2.type = 'sine';
+            clink1.frequency.setValueAtTime(h.clink, now);
+            clink2.frequency.setValueAtTime(h.clink * 2.756, now); // authentic ceramic bell inharmonic partial!
+
+            const cEnv = this.ctx.createGain();
+            cEnv.gain.setValueAtTime(0.0001, now);
+            cEnv.gain.linearRampToValueAtTime(0.058 * gainScale, now + 0.003);
+            cEnv.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+
+            clink1.connect(cEnv);
+            clink2.connect(cEnv);
+            cEnv.connect(this.master);
+            cEnv.connect(this.reverb);
+            clink1.start(now);
+            clink2.start(now);
+            clink1.stop(now + 0.7);
+            clink2.stop(now + 0.7);
+
+            this.lastChimeTime = 0;
+            this.playStoolMarimba((barIdx * 2 + 3) / 10, 0.075 * gainScale);
+          }
+        },
+
+        playCheersToastFanfare() {
+          if (!this.enabled || !this.ctx) return;
+          [1046.50, 1318.51, 1567.98, 2093.00].forEach((f, idx) => {
+            setTimeout(() => {
+              this.lastChimeTime = 0;
+              this.playFreq(f, 0.095, 1.9);
+            }, idx * 55);
           });
         },
 
@@ -6171,8 +6557,11 @@
 
       // Museum Red-Carpet Plinth & Brushed-Chrome Architectural Stanchion Ring (Tribute to video!)
       const stoolPlinthGroup = new THREE.Group();
+      const plinthBarrierPanels = [];
+      let stoolCarpetMesh = null;
+      let stoolBrassTrim = null;
       (function buildExhibitionPlinth() {
-        const carpetMesh = new THREE.Mesh(
+        stoolCarpetMesh = new THREE.Mesh(
           new THREE.CylinderGeometry(3.76, 3.84, 0.065, 64),
           new THREE.MeshStandardMaterial({
             color: 0xb81420,
@@ -6182,16 +6571,16 @@
             metalness: 0.05
           })
         );
-        carpetMesh.position.y = 0.032;
-        stoolPlinthGroup.add(carpetMesh);
+        stoolCarpetMesh.position.y = 0.032;
+        stoolPlinthGroup.add(stoolCarpetMesh);
 
         // Brushed champagne-brass carpet bevel trim
-        const brassTrim = new THREE.Mesh(
+        stoolBrassTrim = new THREE.Mesh(
           new THREE.TorusGeometry(3.80, 0.022, 12, 96).rotateX(Math.PI / 2),
           new THREE.MeshStandardMaterial({ color: 0xe5c185, metalness: 0.85, roughness: 0.24 })
         );
-        brassTrim.position.y = 0.062;
-        stoolPlinthGroup.add(brassTrim);
+        stoolBrassTrim.position.y = 0.062;
+        stoolPlinthGroup.add(stoolBrassTrim);
 
         // Modular Rounded-Corner Brushed Stainless-Steel Crowd Barrier Panels with Vertical Balusters (matching video!)
         const chromeMat = new THREE.MeshStandardMaterial({
@@ -6244,11 +6633,275 @@
             bal.position.set(bx, 0.14 + (barH - 0.14) * 0.5, 0);
             pGroup.add(bal);
           }
+          pGroup.userData.baseAng = ang;
+          pGroup.userData.baseR = barrierR;
+          plinthBarrierPanels.push(pGroup);
           stoolPlinthGroup.add(pGroup);
         }
       })();
       stoolPlinthGroup.visible = false;
       treeGroup.add(stoolPlinthGroup);
+
+      // =========================================================================
+      // 13C. "Slide to Gather" Midnight Dai Pai Dong Soundstage:
+      //      Circular Cedar-Brass Hearth Counter, 12 Steaming Porcelain Cups,
+      //      360° Vinyl-Turntable Starlight Sweep & Overhead Edison String Canopy
+      // =========================================================================
+      const hearthStageGroup = new THREE.Group();
+      hearthStageGroup.visible = false;
+      treeGroup.add(hearthStageGroup);
+
+      const hearthTableGroup = new THREE.Group();
+      hearthStageGroup.add(hearthTableGroup);
+
+      const hearthSweepGroup = new THREE.Group();
+      hearthTableGroup.add(hearthSweepGroup);
+
+      const canopyGroup = new THREE.Group();
+      hearthStageGroup.add(canopyGroup);
+
+      const hearthWarmLight = new THREE.PointLight(0xffa642, 0.0, 18);
+      hearthWarmLight.position.set(0, 1.85, 0);
+      hearthStageGroup.add(hearthWarmLight);
+
+      const hearthSeats = [];
+      const hearthCupHitMeshes = [];
+      const canopyBulbSprites = [];
+
+      (function buildMidnightHearthSoundstage() {
+        const rInner = 3.24;
+        const rOuter = 3.88;
+        const tableY = 0.66;
+
+        // 1. Sculpted Circular Walnut-Cedar Tabletop Ring + Brushed Champagne-Brass Trim
+        const ringShape = new THREE.Shape();
+        ringShape.absarc(0, 0, rOuter, 0, Math.PI * 2, false);
+        const innerHole = new THREE.Path();
+        innerHole.absarc(0, 0, rInner, 0, Math.PI * 2, true);
+        ringShape.holes.push(innerHole);
+
+        const tableGeo = new THREE.ExtrudeGeometry(ringShape, {
+          depth: 0.042,
+          bevelEnabled: true,
+          bevelThickness: 0.008,
+          bevelSize: 0.008,
+          bevelSegments: 3,
+          curveSegments: 64
+        });
+        tableGeo.rotateX(Math.PI / 2);
+        tableGeo.translate(0, tableY, 0);
+
+        const walnutMat = new THREE.MeshPhysicalMaterial({
+          color: 0x422112,
+          emissive: 0x1c0b04,
+          emissiveIntensity: 0.35,
+          roughness: 0.28,
+          metalness: 0.08,
+          clearcoat: 0.82,
+          clearcoatRoughness: 0.14
+        });
+        hearthTableGroup.add(new THREE.Mesh(tableGeo, walnutMat));
+
+        const goldRimMat = new THREE.MeshStandardMaterial({
+          color: 0xf4cf86,
+          emissive: 0x6e4710,
+          emissiveIntensity: 0.35,
+          metalness: 0.88,
+          roughness: 0.20
+        });
+        const outerBrass = new THREE.Mesh(
+          new THREE.TorusGeometry(rOuter + 0.008, 0.014, 10, 96).rotateX(Math.PI / 2),
+          goldRimMat
+        );
+        outerBrass.position.y = tableY - 0.015;
+        hearthTableGroup.add(outerBrass);
+
+        const innerBrass = new THREE.Mesh(
+          new THREE.TorusGeometry(rInner - 0.008, 0.013, 10, 96).rotateX(Math.PI / 2),
+          goldRimMat
+        );
+        innerBrass.position.y = tableY - 0.015;
+        hearthTableGroup.add(innerBrass);
+
+        // Glowing warm charcoal foot-warmer ring + 12 tapered cedar legs
+        const emberRing = new THREE.Mesh(
+          new THREE.TorusGeometry(3.42, 0.018, 10, 96).rotateX(Math.PI / 2),
+          new THREE.MeshBasicMaterial({ color: 0xff8c32 })
+        );
+        emberRing.position.y = 0.20;
+        hearthTableGroup.add(emberRing);
+
+        const tableLegGeo = new THREE.CylinderGeometry(0.026, 0.018, tableY - 0.04, 10);
+        for (let i = 0; i < 12; i++) {
+          const ang = ((i + 0.5) / 12) * Math.PI * 2;
+          const leg = new THREE.Mesh(tableLegGeo, walnutMat);
+          leg.position.set(Math.sin(ang) * 3.55, (tableY - 0.04) * 0.5, Math.cos(ang) * 3.55);
+          hearthTableGroup.add(leg);
+        }
+
+        // 2. 360° Sweeping Golden Vinyl-Turntable Stylus Beam
+        const needleBar = new THREE.Mesh(
+          new THREE.BoxGeometry(0.028, 0.012, rOuter - rInner + 0.08),
+          new THREE.MeshBasicMaterial({
+            color: 0xffe8a6,
+            transparent: true,
+            opacity: 0.92,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        needleBar.position.set(0, tableY + 0.014, (rInner + rOuter) * 0.5);
+        hearthSweepGroup.add(needleBar);
+
+        const stylusGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: warmGlowTex,
+          color: 0xffdf88,
+          transparent: true,
+          opacity: 0.92,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        }));
+        stylusGlow.position.set(0, tableY + 0.03, 3.58);
+        stylusGlow.scale.set(0.68, 0.68, 1);
+        hearthSweepGroup.add(stylusGlow);
+
+        // 3. 12 Interactive Porcelain Teacups, Broth Glow, Steam Wisps & Guest Stool Lanterns
+        const saucerGeo = new THREE.CylinderGeometry(0.095, 0.075, 0.012, 20);
+        const cupGeo = new THREE.CylinderGeometry(0.064, 0.048, 0.068, 20);
+        const brothGeo = new THREE.CylinderGeometry(0.056, 0.056, 0.006, 18);
+        const porcelainMat = new THREE.MeshPhysicalMaterial({
+          color: 0xfff9f2,
+          roughness: 0.14,
+          clearcoat: 1.0
+        });
+        const cupHitGeo = new THREE.SphereGeometry(0.24, 8, 8);
+        const cupHitMat = new THREE.MeshBasicMaterial({ visible: false });
+
+        for (let s = 0; s < 12; s++) {
+          const theta = (s / 12) * Math.PI * 2.0;
+          const sinT = Math.sin(theta);
+          const cosT = Math.cos(theta);
+          const cupR = 3.58;
+          const placeGroup = new THREE.Group();
+          placeGroup.position.set(sinT * cupR, tableY + 0.006, cosT * cupR);
+          hearthTableGroup.add(placeGroup);
+
+          const saucer = new THREE.Mesh(saucerGeo, porcelainMat);
+          placeGroup.add(saucer);
+
+          const cup = new THREE.Mesh(cupGeo, porcelainMat);
+          cup.position.y = 0.038;
+          placeGroup.add(cup);
+
+          const brothMat = new THREE.MeshBasicMaterial({ color: 0xffb84d });
+          const broth = new THREE.Mesh(brothGeo, brothMat);
+          broth.position.y = 0.068;
+          placeGroup.add(broth);
+
+          const cupHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: warmGlowTex,
+            color: 0xffbe58,
+            transparent: true,
+            opacity: 0.0,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          }));
+          cupHalo.position.y = 0.08;
+          cupHalo.scale.set(0.55, 0.55, 1);
+          placeGroup.add(cupHalo);
+
+          const steamSprites = [];
+          for (let w = 0; w < 3; w++) {
+            const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+              map: warmGlowTex,
+              color: 0xffe6bd,
+              transparent: true,
+              opacity: 0.0,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            }));
+            sp.scale.set(0.22, 0.28, 1);
+            placeGroup.add(sp);
+            steamSprites.push(sp);
+          }
+
+          const guestOrb = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: warmGlowTex,
+            color: 0xffcc78,
+            transparent: true,
+            opacity: 0.0,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          }));
+          guestOrb.position.set(sinT * 4.46, 1.06, cosT * 4.46);
+          guestOrb.scale.set(0.76, 0.92, 1);
+          hearthTableGroup.add(guestOrb);
+
+          const hitMesh = new THREE.Mesh(cupHitGeo, cupHitMat);
+          hitMesh.position.y = 0.08;
+          hitMesh.userData.hearthSeatIdx = s;
+          placeGroup.add(hitMesh);
+          hearthCupHitMeshes.push(hitMesh);
+
+          // 4 starter cardinal seats (0, 3, 6, 9) lit by default for instant musical warmth!
+          hearthSeats.push({
+            seatIdx: s,
+            theta,
+            occupied: s % 3 === 0,
+            placeGroup,
+            brothMat,
+            cupHalo,
+            steamSprites,
+            guestOrb,
+            cupFlash: 0.0
+          });
+        }
+
+        // 4. Overhead Catenary Street-Market Edison String-Light Canopy (8 garlands, 72 warm bulbs!)
+        const wireMat = new THREE.LineBasicMaterial({
+          color: 0x6e5239,
+          transparent: true,
+          opacity: 0.55
+        });
+        const strandCount = 8;
+        const bulbsPerStrand = 9;
+        for (let c = 0; c < strandCount; c++) {
+          const ang = (c / strandCount) * Math.PI * 2.0 + 0.22;
+          const sinA = Math.sin(ang);
+          const cosA = Math.cos(ang);
+          const curvePts = [];
+          const samples = 24;
+          for (let k = 0; k <= samples; k++) {
+            const t = k / samples;
+            const r = 1.05 + t * 7.25;
+            const sag = Math.sin(t * Math.PI) * 0.62;
+            const y = 5.82 * (1.0 - t) + 4.35 * t - sag;
+            curvePts.push(new THREE.Vector3(sinA * r, y, cosA * r));
+          }
+          const lineGeo = new THREE.BufferGeometry().setFromPoints(curvePts);
+          canopyGroup.add(new THREE.Line(lineGeo, wireMat));
+
+          for (let b = 1; b <= bulbsPerStrand; b++) {
+            const t = b / (bulbsPerStrand + 0.4);
+            const r = 1.05 + t * 7.25;
+            const sag = Math.sin(t * Math.PI) * 0.62;
+            const y = 5.82 * (1.0 - t) + 4.35 * t - sag - 0.04;
+
+            const bulb = new THREE.Sprite(new THREE.SpriteMaterial({
+              map: warmGlowTex,
+              color: b % 2 === 0 ? 0xffd27d : 0xffb852,
+              transparent: true,
+              opacity: 0.85,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            }));
+            bulb.position.set(sinA * r, y, cosA * r);
+            bulb.scale.set(0.42, 0.42, 1);
+            bulb.userData.seed = c * 11 + b * 3.7;
+            canopyGroup.add(bulb);
+            canopyBulbSprites.push(bulb);
+          }
+        }
+      })();
 
       // Build 55 Individually Articulated 3D Red Plastic Stools across 7 Conical Tiers!
       const redStools = [];
@@ -6355,12 +7008,32 @@
               mirrorGroup.add(mirrorGlow);
             }
 
+            // 4. Midnight Hearth Circle Slot (First 12 stools unhook & stand upright around the 3.58m Hearth Table!)
+            let gatherSlot = hangSlot;
+            let gatherQuat = hangQuat;
+            let gatherScale = tier.scale;
+            if (idx < 12) {
+              const gTheta = (idx / 12) * Math.PI * 2.0;
+              const gRad = 4.46;
+              gatherScale = 1.56;
+              gatherSlot = new THREE.Vector3(
+                Math.sin(gTheta) * gRad,
+                0.065 + 0.480 * gatherScale,
+                Math.cos(gTheta) * gRad
+              );
+              dummyObj.position.set(0, 0, 0);
+              dummyObj.rotation.set(0, 0, 0);
+              dummyObj.rotateY(gTheta);
+              gatherQuat = dummyObj.quaternion.clone();
+            }
+
             const stoolItem = {
               index: idx,
               tierIdx,
               heightNorm: tier.hNorm,
               baseScale: tier.scale,
               stackScale,
+              gatherScale,
               anchor,
               swingPivot,
               stoolMesh,
@@ -6368,9 +7041,11 @@
               hangSlot,
               neatSlot,
               stackSlot,
+              gatherSlot,
               hangQuat,
               neatQuat,
               stackQuat,
+              gatherQuat,
               curPos: stackSlot.clone(),
               curQuat: hangQuat.clone(),
               curScale: 0.001,
@@ -6381,7 +7056,10 @@
               hopOffset: 0,
               hopVel: 0,
               spinAngle: 0,
-              spinTarget: 0
+              spinTarget: 0,
+              isBeingDragged: false,
+              dragLocalTarget: new THREE.Vector3(),
+              lastTapMs: 0
             };
             hitMesh.userData.redStool = stoolItem;
             redStoolHitMeshes.push(hitMesh);
@@ -6437,6 +7115,23 @@
         stoolPose: 'hang', // 'hang' | 'neat' | 'stack'
         stoolLightMood: 0, // 0: 暖金中庭, 1: 美术馆白, 2: 港夜霓虹
         stoolTapCombo: 0,
+
+        gatherActive: false,
+        gatherBlend: 0.0,
+        targetGatherBlend: 0.0,
+        gatherVel: 0.0,
+        hearthSweepAngle: 0.0,
+        lastHearthStep: -1,
+
+        sitPovActive: false,
+        sitPovBlend: 0.0,
+        sitSeatIdx: 0,
+        sitLookYaw: 0.0,
+        sitLookPitch: 0.08,
+
+        isDraggingStool: false,
+        draggedStool: null,
+        stoolDragMoved: 0,
 
         weatherMode: 0, // 0: snow, 1: petals, 2: fireflies, 3: blizzard
         snowGlobeEnabled: false,
@@ -6568,6 +7263,141 @@
         stools:  { eyebrow: 'CANTON POP ART',  title: '岭南红胶凳树' }
       };
 
+      function countOccupiedHearthSeats() {
+        let c = 0;
+        for (let i = 0; i < hearthSeats.length; i++) {
+          if (hearthSeats[i].occupied) c++;
+        }
+        return c;
+      }
+
+      function syncHearthUI() {
+        const isStools = state.spatialMode === 'stools';
+        document.body.classList.toggle('gather-active', isStools && state.gatherActive);
+        document.body.classList.toggle('sit-pov-active', isStools && state.gatherActive && state.sitPovActive);
+
+        const islGatherBtn = document.getElementById('stoolGatherIslandBtn');
+        if (islGatherBtn) islGatherBtn.classList.toggle('active', state.gatherActive);
+
+        const sitBtn = document.getElementById('sitPovBtn');
+        const sitLbl = document.getElementById('sitPovLabel');
+        if (sitBtn) sitBtn.classList.toggle('amber-active', state.sitPovActive);
+        if (sitLbl) sitLbl.textContent = state.sitPovActive ? '起身环览' : '落座仰望';
+
+        const meterTxt = document.getElementById('hearthSeatCountText');
+        if (meterTxt) {
+          const cnt = countOccupiedHearthSeats();
+          meterTxt.textContent = `${cnt}/12 入座`;
+        }
+      }
+
+      function setSitPov(flag, customSeatIdx) {
+        const next = typeof flag === 'boolean' ? flag : !state.sitPovActive;
+        if (next && !state.gatherActive) {
+          setGatherMode(true, true);
+        }
+        state.sitPovActive = next;
+        if (typeof customSeatIdx === 'number') {
+          state.sitSeatIdx = ((customSeatIdx % 12) + 12) % 12;
+        }
+        if (next) {
+          state.sitLookYaw = 0.0;
+          state.sitLookPitch = 0.12;
+          if (hearthSeats[state.sitSeatIdx]) {
+            hearthSeats[state.sitSeatIdx].occupied = true;
+            hearthSeats[state.sitSeatIdx].cupFlash = 1.0;
+          }
+          SoundEngine.playHearthSeatVoice(state.sitSeatIdx, countOccupiedHearthSeats(), true);
+        } else {
+          SoundEngine.playCelesta(5, 0.08, 1.5);
+        }
+        syncHearthUI();
+      }
+
+      function setGatherMode(activeFlag, silent = false) {
+        if (activeFlag && state.spatialMode !== 'stools') {
+          setSpatialMode('stools', true);
+        }
+        state.gatherActive = Boolean(activeFlag);
+        state.targetGatherBlend = state.gatherActive ? 1.0 : 0.0;
+
+        if (!state.gatherActive) {
+          state.sitPovActive = false;
+        } else {
+          if (countOccupiedHearthSeats() === 0) {
+            [0, 3, 6, 9].forEach((idx) => { hearthSeats[idx].occupied = true; });
+          }
+          if (state.stoolPose === 'stack') {
+            state.stoolPose = 'hang';
+            document.querySelectorAll('.stool-pose-btn').forEach((btn) => {
+              btn.classList.toggle('active', btn.dataset.stoolPose === 'hang');
+            });
+          }
+        }
+
+        // Reset slide thumb visual cleanly
+        const thumb = document.getElementById('slideToGatherThumb');
+        const fill = document.getElementById('slideToGatherFill');
+        const txt = document.getElementById('slideShimmerText');
+        if (thumb) thumb.style.transform = 'translateX(0px)';
+        if (fill) fill.style.width = '0%';
+        if (txt) txt.style.opacity = '1';
+
+        if (!silent) {
+          if (state.gatherActive) {
+            SoundEngine.playCheersToastFanfare();
+            triggerIceRipple(0, 0, 1.35);
+            for (let i = 0; i < 12; i++) {
+              redStools[i].hopVel = 2.1 + (i % 3) * 0.35;
+            }
+          } else {
+            SoundEngine.playStoolAssembleChord();
+            triggerIceRipple(0, 0, 1.10);
+          }
+        }
+        syncSpatialModeUI();
+        syncHearthUI();
+      }
+
+      function toggleHearthSeat(seatIdx) {
+        const s = ((seatIdx % 12) + 12) % 12;
+        const seat = hearthSeats[s];
+        if (!seat) return;
+        seat.occupied = !seat.occupied;
+        const st = redStools[s];
+        if (seat.occupied) {
+          seat.cupFlash = 1.2;
+          if (st) {
+            st.hopVel = 2.6;
+            const wp = new THREE.Vector3();
+            st.anchor.getWorldPosition(wp);
+            spawnEmberBurst(wp, 18, true);
+          }
+          SoundEngine.playHearthSeatVoice(s, countOccupiedHearthSeats(), true);
+        } else {
+          if (st) st.hopVel = 1.0;
+          SoundEngine.playStoolMarimba(0.2, 0.065);
+        }
+        syncHearthUI();
+      }
+
+      function triggerCheersToast() {
+        hearthSeats.forEach((seat, idx) => {
+          seat.occupied = true;
+          seat.cupFlash = 1.35;
+          setTimeout(() => {
+            if (redStools[idx]) redStools[idx].hopVel = 2.85;
+            const wp = new THREE.Vector3();
+            seat.placeGroup.getWorldPosition(wp);
+            wp.y += 0.15;
+            spawnEmberBurst(wp, 10, true);
+          }, idx * 32);
+        });
+        triggerIceRipple(0, 0, 1.4);
+        SoundEngine.playCheersToastFanfare();
+        syncHearthUI();
+      }
+
       function syncSpatialModeUI() {
         document.querySelectorAll('.spatial-mode-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.mode === state.spatialMode);
@@ -6577,8 +7407,13 @@
         const meta = MODE_EDITORIAL_LABELS[state.spatialMode] || MODE_EDITORIAL_LABELS.tree;
         const eyebrowEl = document.getElementById('islandEyebrow');
         const titleEl = document.getElementById('islandModeTitle');
-        if (eyebrowEl) eyebrowEl.textContent = meta.eyebrow;
-        if (titleEl) titleEl.textContent = meta.title;
+        if (eyebrowEl) {
+          eyebrowEl.textContent = (isStools && state.gatherActive) ? 'MIDNIGHT HEARTH' : meta.eyebrow;
+        }
+        if (titleEl) {
+          titleEl.textContent = (isStools && state.gatherActive) ? '星夜围炉圆桌' : meta.title;
+        }
+        syncHearthUI();
       }
 
       function triggerRedStoolDominoWave() {
@@ -6596,6 +7431,9 @@
       }
 
       function setStoolPose(pose) {
+        if (pose === 'stack' && state.gatherActive) {
+          setGatherMode(false, true);
+        }
         state.stoolPose = pose;
         document.querySelectorAll('.stool-pose-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.stoolPose === pose);
@@ -6638,6 +7476,12 @@
         state.targetDispersion = mode === 'nebula' ? 1.0 : 0.0;
         state.targetVortex = mode === 'vortex' ? 1.0 : 0.0;
         state.targetStoolMode = mode === 'stools' ? 1.0 : 0.0;
+
+        if (mode !== 'stools' && (state.gatherActive || state.sitPovActive)) {
+          state.gatherActive = false;
+          state.targetGatherBlend = 0.0;
+          state.sitPovActive = false;
+        }
 
         if (mode === 'stools' && prevMode !== 'stools' && state.stoolPose === 'stack') {
           state.stoolPose = 'hang';
@@ -7810,6 +8654,112 @@
         cycleStoolLightMood();
       });
 
+      document.getElementById('stoolGatherIslandBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        markUserInteracted();
+        setGatherMode(!state.gatherActive);
+      });
+
+      // Apple 2007 Optical "Slide to Gather" Interactive Drag + One-Tap Gesture
+      (function initAppleSlideToGather() {
+        const track = document.getElementById('slideToGatherTrack');
+        const thumb = document.getElementById('slideToGatherThumb');
+        const fill = document.getElementById('slideToGatherFill');
+        const text = document.getElementById('slideShimmerText');
+        let sliding = false;
+        let startX = 0;
+        let maxSlide = 200;
+        let curProgress = 0;
+        let movedPx = 0;
+
+        track.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          markUserInteracted();
+          sliding = true;
+          startX = e.clientX;
+          movedPx = 0;
+          curProgress = 0;
+          maxSlide = Math.max(80, track.getBoundingClientRect().width - 42);
+          track.setPointerCapture(e.pointerId);
+        });
+
+        track.addEventListener('pointermove', (e) => {
+          if (!sliding) return;
+          e.stopPropagation();
+          const dx = e.clientX - startX;
+          movedPx = Math.max(movedPx, Math.abs(dx));
+          curProgress = Math.max(0, Math.min(1, dx / maxSlide));
+          const px = curProgress * maxSlide;
+          thumb.style.transform = `translateX(${px.toFixed(1)}px)`;
+          fill.style.width = `${(curProgress * 100).toFixed(1)}%`;
+          text.style.opacity = String(Math.max(0, 1 - curProgress * 1.6));
+          // Real-time physical preview: barriers subtly stir under your finger!
+          state.targetGatherBlend = curProgress * 0.36;
+        });
+
+        const finishSlide = (e) => {
+          if (!sliding) return;
+          e.stopPropagation();
+          sliding = false;
+          // Either dragged >= 48% across OR tapped cleanly (< 6px) -> Unlock Midnight Gathering!
+          if (curProgress >= 0.48 || movedPx < 6) {
+            thumb.style.transform = `translateX(${maxSlide}px)`;
+            fill.style.width = '100%';
+            setTimeout(() => {
+              setGatherMode(true);
+            }, movedPx < 6 ? 140 : 20);
+          } else {
+            state.targetGatherBlend = 0.0;
+            thumb.style.transform = 'translateX(0px)';
+            fill.style.width = '0%';
+            text.style.opacity = '1';
+          }
+        };
+
+        track.addEventListener('pointerup', finishSlide);
+        track.addEventListener('pointercancel', finishSlide);
+        track.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            markUserInteracted();
+            setGatherMode(true);
+          }
+        });
+      })();
+
+      document.getElementById('sitPovBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        markUserInteracted();
+        setSitPov(!state.sitPovActive);
+      });
+
+      document.getElementById('cheersToastBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        markUserInteracted();
+        triggerCheersToast();
+      });
+
+      document.getElementById('hearthSeatMeter').addEventListener('click', (e) => {
+        e.stopPropagation();
+        markUserInteracted();
+        const cnt = countOccupiedHearthSeats();
+        if (cnt < 8) {
+          hearthSeats.forEach((s, i) => { s.occupied = (i % 3 !== 2); });
+        } else if (cnt < 12) {
+          hearthSeats.forEach((s) => { s.occupied = true; });
+        } else {
+          hearthSeats.forEach((s, i) => { s.occupied = (i % 3 === 0); });
+        }
+        SoundEngine.playHearthSeatVoice(0, countOccupiedHearthSeats(), true);
+        syncHearthUI();
+      });
+
+      document.getElementById('closeGatherBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        markUserInteracted();
+        setGatherMode(false);
+      });
+
       overturePlayBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         markUserInteracted();
@@ -8130,6 +9080,10 @@
             atelierToggle.classList.remove('active');
           } else if (wishComposer.classList.contains('open')) {
             toggleWishComposer(false);
+          } else if (state.sitPovActive) {
+            setSitPov(false);
+          } else if (state.gatherActive) {
+            setGatherMode(false);
           } else if (state.focusedCard) {
             setFocusedMemoryCard(null);
           } else if (state.spatialMode !== 'tree') {
@@ -8261,6 +9215,26 @@
           return;
         }
 
+        if (state.stoolMode > 0.65 && !state.sitPovActive) {
+          const stoolDownHits = raycaster.intersectObjects(redStoolHitMeshes, false);
+          if (stoolDownHits.length > 0) {
+            const hitSt = stoolDownHits[0].object.userData.redStool;
+            if (hitSt) {
+              state.isDraggingStool = true;
+              state.draggedStool = hitSt;
+              state.stoolDragMoved = 0;
+              state.isDragging = true;
+              state.movedDist = 0;
+              state.dragStartX = e.clientX;
+              state.dragStartY = e.clientY;
+              state.lastDragX = e.clientX;
+              state.lastDragY = e.clientY;
+              hitSt.hopVel = Math.max(hitSt.hopVel, 0.95);
+              return;
+            }
+          }
+        }
+
         state.isDragging = true;
         state.isPressing = true;
         state.pressStartTime = performance.now();
@@ -8285,6 +9259,36 @@
         updatePointerNDC(e.clientX, e.clientY);
         addCursorTrailPoint(e.clientX, e.clientY);
         foliageUniforms.uPointerActive.value = 1.0;
+
+        if (state.isDraggingStool && state.draggedStool) {
+          const dx = e.clientX - state.lastDragX;
+          const dy = e.clientY - state.lastDragY;
+          state.lastDragX = e.clientX;
+          state.lastDragY = e.clientY;
+          const stepM = Math.hypot(dx, dy);
+          state.stoolDragMoved += stepM;
+          state.movedDist = state.stoolDragMoved;
+
+          if (state.stoolDragMoved > 8) {
+            const st = state.draggedStool;
+            st.isBeingDragged = true;
+            container.classList.add('grabbing-star');
+            const worldTarget = getPointer3DPosition(Math.max(6.5, camera.position.length() - 2.4));
+            const localTarget = treeGroup.worldToLocal(worldTarget.clone());
+            localTarget.x = Math.max(-5.6, Math.min(5.6, localTarget.x));
+            localTarget.y = Math.max(0.76, Math.min(8.2, localTarget.y));
+            localTarget.z = Math.max(-5.6, Math.min(5.6, localTarget.z));
+            st.dragLocalTarget.copy(localTarget);
+            st.velZ += dx * 0.08;
+            st.velX += dy * 0.08;
+            if (Math.random() < 0.38) {
+              const sw = new THREE.Vector3();
+              st.anchor.getWorldPosition(sw);
+              spawnEmberBurst(sw, 1, true);
+            }
+          }
+          return;
+        }
 
         if (state.isDraggingStar) {
           const dx = e.clientX - state.lastDragX;
@@ -8365,6 +9369,11 @@
             markUserInteracted();
           }
 
+          if (state.sitPovActive) {
+            state.sitLookYaw = Math.max(-1.65, Math.min(1.65, state.sitLookYaw - dx * 0.0048));
+            state.sitLookPitch = Math.max(-0.32, Math.min(0.95, state.sitLookPitch + dy * 0.0038));
+            return;
+          }
           const rotDelta = dx * 0.0058;
           state.yaw += rotDelta;
           state.yawVel = rotDelta * 0.85;
@@ -8379,7 +9388,9 @@
         }
 
         raycaster.setFromCamera(pointerNDC, camera);
-        const stoolRaycastPool = state.stoolMode > 0.25 ? redStoolHitMeshes : [];
+        const stoolRaycastPool = state.stoolMode > 0.25
+          ? (state.gatherActive ? [...redStoolHitMeshes, ...hearthCupHitMeshes] : redStoolHitMeshes)
+          : [];
         const hits = raycaster.intersectObjects([starHitSphere, ...stoolRaycastPool, ...greetingCardHitMeshes, ...memoryHitMeshes, ...giftHitMeshes, ...ornamentHitMeshes], false);
         if (hits.length > 0) {
           container.classList.add('hovering-interactive');
@@ -8417,7 +9428,44 @@
         state.isPressing = false;
         state.holdCharge = 0.0;
 
-        if (state.isDraggingStar) {
+        if (state.isDraggingStool && state.draggedStool) {
+          const st = state.draggedStool;
+          const draggedDist = state.stoolDragMoved;
+          st.isBeingDragged = false;
+          state.isDraggingStool = false;
+          state.draggedStool = null;
+          state.isDragging = false;
+          container.classList.remove('grabbing-star', 'dragging');
+
+          if (draggedDist >= 8) {
+            markUserInteracted();
+            const dropR = Math.hypot(st.curPos.x, st.curPos.z);
+            const dropY = st.curPos.y;
+            const wp = new THREE.Vector3();
+            st.anchor.getWorldPosition(wp);
+            spawnEmberBurst(wp, 24, true);
+
+            // Pulling ANY red stool off the tree toward the ground unlocks "Midnight Gathering"!
+            if (!state.gatherActive && (dropR > 2.85 || dropY < 1.75)) {
+              setGatherMode(true);
+              const seatIdx = st.index % 12;
+              hearthSeats[seatIdx].occupied = true;
+              hearthSeats[seatIdx].cupFlash = 1.25;
+              syncHearthUI();
+            } else if (state.gatherActive) {
+              const seatIdx = st.index % 12;
+              hearthSeats[seatIdx].occupied = true;
+              hearthSeats[seatIdx].cupFlash = 1.2;
+              SoundEngine.playHearthSeatVoice(seatIdx, countOccupiedHearthSeats(), true);
+              triggerIceRipple(wp.x, wp.z, 1.05);
+              syncHearthUI();
+            } else {
+              st.hopVel = 2.4;
+              SoundEngine.playStoolMarimba(st.heightNorm, 0.13);
+            }
+            return;
+          }
+        } else if (state.isDraggingStar) {
           state.isDraggingStar = false;
           state.isDragging = false;
           container.classList.remove('grabbing-star', 'dragging');
@@ -8442,12 +9490,35 @@
           updatePointerNDC(e.clientX, e.clientY);
           raycaster.setFromCamera(pointerNDC, camera);
 
-          // 0S. Clicking any 3D Red Plastic Stool triggers a playful 360° flip-bounce & marimba riff!
+          // 0S. Clicking Hearth Teacups or 3D Red Plastic Stools (Toggle Guest Voice / Double-Click to Sit POV / 360° Flip!)
           if (state.stoolMode > 0.35) {
+            if (state.gatherActive) {
+              const cupHits = raycaster.intersectObjects(hearthCupHitMeshes, false);
+              if (cupHits.length > 0) {
+                const sIdx = cupHits[0].object.userData.hearthSeatIdx;
+                if (typeof sIdx === 'number') {
+                  toggleHearthSeat(sIdx);
+                  return;
+                }
+              }
+            }
+
             const stoolHits = raycaster.intersectObjects(redStoolHitMeshes, false);
             if (stoolHits.length > 0) {
               const st = stoolHits[0].object.userData.redStool;
               if (st) {
+                const nowTap = performance.now();
+                if (state.gatherActive && st.index < 12) {
+                  if (nowTap - st.lastTapMs < 380) {
+                    st.lastTapMs = 0;
+                    setSitPov(true, st.index);
+                  } else {
+                    st.lastTapMs = nowTap;
+                    toggleHearthSeat(st.index);
+                  }
+                  return;
+                }
+                st.lastTapMs = nowTap;
                 st.spinTarget += Math.PI * 2.0;
                 st.hopVel = 3.1;
                 st.velX += (Math.random() - 0.5) * 5.2;
@@ -8885,12 +9956,25 @@
         curAuroraC.lerp(targetTheme.colC, palLerp);
         curTreeTint.lerp(targetTheme.treeTint, palLerp);
 
-        // --- D. Camera Orbit & Lenses ---
+        // --- D. Camera Orbit, Lenses & 48cm Red-Stool First-Person Sit POV ---
+        const gathAcc = (state.targetGatherBlend - state.gatherBlend) * 11.5 - state.gatherVel * 5.8;
+        state.gatherVel += gathAcc * dt;
+        state.gatherBlend = Math.max(0.0, Math.min(1.0, state.gatherBlend + state.gatherVel * dt));
+        const gath = state.gatherBlend * stm;
+
+        const targetSit = (state.sitPovActive && state.gatherActive && stm > 0.5) ? 1.0 : 0.0;
+        state.sitPovBlend += (targetSit - state.sitPovBlend) * Math.min(1, dt * 4.2);
+        const sitEase = smoothstepJS(0.0, 1.0, state.sitPovBlend);
+
         if (!state.isDragging && !(state.handDetected && state.handPose === 'OPEN')) {
           const overtureSpinBoost = state.autoIntroActive ? 0.0012 : 0.0;
           const heartGentleSlow = hrt * 0.0008;
-          const idleSpin = state.focusedCard ? 0.00045 : Math.max(0.0009, 0.0018 + overtureSpinBoost - heartGentleSlow);
-          state.yawVel += (idleSpin - state.yawVel) * Math.min(1, dt * 2.6);
+          const gatherGentleSlow = gath * 0.00095;
+          const baseIdleSpin = state.focusedCard
+            ? 0.00045
+            : Math.max(0.00055, 0.0018 + overtureSpinBoost - heartGentleSlow - gatherGentleSlow);
+          const targetSpin = baseIdleSpin * (1.0 - sitEase);
+          state.yawVel += (targetSpin - state.yawVel) * Math.min(1, dt * 3.0);
           state.yaw += state.yawVel * (dt * 60.0);
         }
         worldPivot.rotation.y = state.yaw;
@@ -8902,13 +9986,13 @@
         const useOvertureCam = state.autoIntroActive || state.isScrubbingTimeline;
         const desiredDistOff = useOvertureCam
           ? state.overtureDistOff
-          : (activeLens.distOff - disp * 1.95 - hrt * 1.45 - vort * 1.15 + scat * 0.65 + stm * 0.75 + state.globeAlpha * 0.55);
+          : (activeLens.distOff - disp * 1.95 - hrt * 1.45 - vort * 1.15 + scat * 0.65 + stm * 0.75 + gath * 1.35 + state.globeAlpha * 0.55);
         const desiredCamY = useOvertureCam
           ? state.overtureCamY
-          : (activeLens.camY - scat * 1.05 + hrt * 0.32);
+          : (activeLens.camY - scat * 1.05 + hrt * 0.32 + gath * 0.28);
         const desiredLookY = useOvertureCam
           ? state.overtureLookY
-          : (activeLens.lookY - scat * 2.15 + hrt * 0.35);
+          : (activeLens.lookY - scat * 2.15 + hrt * 0.35 - gath * 0.42);
 
         const camLerp = Math.min(1, dt * 3.4);
         state.camDistCur += (desiredDistOff - state.camDistCur) * camLerp;
@@ -8917,10 +10001,35 @@
 
         const rawBaseDist = camera.userData.baseDist || 14.0;
         const finalDist = Math.max(7.2, rawBaseDist + state.camDistCur);
-        const camX = state.pointerNormX * 0.55;
-        const camY = Math.max(0.38, state.camYCur + state.pitchOffset);
-        camera.position.set(camX, camY, finalDist);
-        camera.lookAt(0, Math.max(0.4, state.lookYCur), 0);
+        const orbCamX = state.pointerNormX * 0.55;
+        const orbCamY = Math.max(0.38, state.camYCur + state.pitchOffset);
+
+        if (sitEase > 0.002) {
+          const seatTheta = (state.sitSeatIdx / 12) * Math.PI * 2.0 + state.yaw;
+          const seatCamX = Math.sin(seatTheta) * 4.52;
+          const seatCamY = 1.18;
+          const seatCamZ = Math.cos(seatTheta) * 4.52;
+
+          const inwardAng = seatTheta + Math.PI + state.sitLookYaw + state.pointerNormX * 0.18;
+          const pitchAdd = state.sitLookPitch - state.pointerNormY * 0.15;
+          const seatLookX = seatCamX + Math.sin(inwardAng) * 4.5;
+          const seatLookY = Math.max(0.35, 1.55 + pitchAdd * 3.9);
+          const seatLookZ = seatCamZ + Math.cos(inwardAng) * 4.5;
+
+          camera.position.set(
+            orbCamX + (seatCamX - orbCamX) * sitEase,
+            orbCamY + (seatCamY - orbCamY) * sitEase,
+            finalDist + (seatCamZ - finalDist) * sitEase
+          );
+          camera.lookAt(
+            seatLookX * sitEase,
+            Math.max(0.4, state.lookYCur) * (1.0 - sitEase) + seatLookY * sitEase,
+            seatLookZ * sitEase
+          );
+        } else {
+          camera.position.set(orbCamX, orbCamY, finalDist);
+          camera.lookAt(0, Math.max(0.4, state.lookYCur), 0);
+        }
         camera.updateMatrixWorld();
 
         // --- E. Project 3D Cursor onto Tree/Galaxy Plane ---
@@ -9350,20 +10459,110 @@
           wl.mirrorGlow.material.opacity = fade * Math.max(0, 0.36 - wl.group.position.y * 0.028);
         }
 
-        // --- J2. Canton Red-Stool Installation Choreography, Pendulum Physics & Studio Lighting ---
+        // --- J2. Canton Red-Stool Installation, Midnight Hearth Soundstage & Direct Pluck Physics ---
         const showStoolInstallation = stm > 0.008;
         stoolPineCoreGroup.visible = showStoolInstallation;
         stoolPlinthGroup.visible = showStoolInstallation;
+        hearthStageGroup.visible = showStoolInstallation && gath > 0.006;
 
         if (showStoolInstallation) {
           const coreEase = smoothstepJS(0.0, 0.85, stm);
+          const gathEase = smoothstepJS(0.0, 1.0, gath);
+
           stoolPineCoreGroup.scale.set(coreEase, 0.25 + 0.75 * coreEase, coreEase);
           stoolPlinthGroup.scale.set(coreEase, 1.0, coreEase);
           stoolPlinthGroup.position.y = -(1.0 - coreEase) * 0.25;
 
+          // Expand plush red carpet & sink cold stainless-steel guardrails when Gather Mode opens!
+          const carpetExpand = 1.0 + gathEase * 0.30;
+          if (stoolCarpetMesh) stoolCarpetMesh.scale.set(carpetExpand, 1.0, carpetExpand);
+          if (stoolBrassTrim) stoolBrassTrim.scale.set(carpetExpand, carpetExpand, 1.0);
+
+          for (let b = 0; b < plinthBarrierPanels.length; b++) {
+            const bp = plinthBarrierPanels[b];
+            bp.visible = gathEase < 0.96;
+            if (bp.visible) {
+              const rCur = bp.userData.baseR + gathEase * 0.55;
+              bp.position.set(
+                Math.sin(bp.userData.baseAng) * rCur,
+                0.03 - gathEase * 0.88,
+                Math.cos(bp.userData.baseAng) * rCur
+              );
+              bp.rotation.x = gathEase * 0.38;
+            }
+          }
+
+          // Animate Midnight Hearth Counter, 360° Turntable Sweep, 12 Porcelain Cups & Overhead Edison Canopy
+          if (hearthStageGroup.visible) {
+            hearthTableGroup.position.y = -(1.0 - gathEase) * 0.78;
+            hearthTableGroup.scale.set(0.88 + 0.12 * gathEase, gathEase, 0.88 + 0.12 * gathEase);
+            hearthWarmLight.intensity = 2.65 * gathEase;
+
+            const canopyUnfurl = 0.18 + 0.82 * gathEase;
+            canopyGroup.scale.set(canopyUnfurl, 0.75 + 0.25 * gathEase, canopyUnfurl);
+            for (let b = 0; b < canopyBulbSprites.length; b++) {
+              const sp = canopyBulbSprites[b];
+              sp.material.opacity = gathEase * (0.68 + 0.28 * Math.sin(elapsed * 2.6 + sp.userData.seed));
+            }
+
+            // 75 BPM 12-Step Waltz Turntable Sweep (3.84s per 360° revolution)
+            state.hearthSweepAngle = (state.hearthSweepAngle + (dt * Math.PI * 2.0) / 3.84) % (Math.PI * 2.0);
+            hearthSweepGroup.rotation.y = state.hearthSweepAngle;
+
+            if (gathEase > 0.58 && state.gatherActive) {
+              const curStep = Math.floor((state.hearthSweepAngle / (Math.PI * 2.0)) * 12) % 12;
+              if (curStep !== state.lastHearthStep) {
+                state.lastHearthStep = curStep;
+                const activeSeat = hearthSeats[curStep];
+                if (activeSeat && activeSeat.occupied) {
+                  activeSeat.cupFlash = 1.0;
+                  const st = redStools[curStep];
+                  if (st && !st.isBeingDragged) {
+                    st.hopVel = Math.max(st.hopVel, 1.75);
+                    st.velX += (curStep % 2 === 0 ? 1 : -1) * 1.45;
+                  }
+                  SoundEngine.playHearthSeatVoice(curStep, countOccupiedHearthSeats(), false);
+                  if (curStep % 3 === 0) {
+                    const angW = activeSeat.theta + state.yaw;
+                    triggerIceRipple(Math.sin(angW) * 4.2, Math.cos(angW) * 4.2, 0.55);
+                  }
+                }
+              }
+            }
+
+            // Update 12 Porcelain Broth Glows, Rising Steam Wisps & Guest Lanterns
+            for (let s = 0; s < 12; s++) {
+              const seat = hearthSeats[s];
+              seat.cupFlash *= Math.pow(0.90, dt * 60.0);
+              const occ = seat.occupied ? 1.0 : 0.0;
+              seat.brothMat.color.setHex(seat.occupied ? 0xffc65c : 0x4a3528);
+              seat.cupHalo.material.opacity = gathEase * (occ * 0.58 + seat.cupFlash * 0.42);
+              // Hide our own guest orb when sitting in that exact seat so camera view is crystal clear!
+              const selfSeatedMask = (state.sitPovActive && state.sitSeatIdx === s) ? (1.0 - sitEase) : 1.0;
+              seat.guestOrb.material.opacity = gathEase * occ * selfSeatedMask * (0.44 + 0.14 * Math.sin(elapsed * 2.4 + s) + seat.cupFlash * 0.35);
+
+              for (let w = 0; w < seat.steamSprites.length; w++) {
+                const sp = seat.steamSprites[w];
+                if (!seat.occupied) {
+                  sp.material.opacity = 0.0;
+                  continue;
+                }
+                const cycle = (elapsed * 0.46 + w * 0.33 + s * 0.17) % 1.0;
+                sp.position.set(
+                  Math.sin(elapsed * 1.8 + s + w * 2.0) * 0.032,
+                  0.09 + cycle * 0.46,
+                  Math.cos(elapsed * 1.5 + s + w) * 0.032
+                );
+                sp.material.opacity = gathEase * Math.sin(cycle * Math.PI) * (0.38 + seat.cupFlash * 0.25);
+              }
+            }
+          } else {
+            hearthWarmLight.intensity = 0.0;
+          }
+
           const lightMood = STOOL_LIGHT_MOODS[state.stoolLightMood];
           stoolKeyLight.color.setHex(lightMood.keyHex);
-          stoolKeyLight.intensity = lightMood.keyInt * stm;
+          stoolKeyLight.intensity = lightMood.keyInt * stm * (1.0 - gathEase * 0.22);
           stoolAtriumWarmLight.color.setHex(lightMood.warmHex);
           stoolAtriumWarmLight.intensity = lightMood.warmInt * stm;
           stoolRimLight.color.setHex(lightMood.rimHex);
@@ -9381,7 +10580,7 @@
             }
             st.anchor.visible = true;
 
-            // Target slot & orientation based on Apple Segmented Posture ('hang' | 'neat' | 'stack')
+            // Target slot & orientation based on Apple Segmented Posture + Gather Circle
             let targetSlot = st.hangSlot;
             let targetQuat = st.hangQuat;
             let poseScale = st.baseScale;
@@ -9395,16 +10594,27 @@
               poseScale = st.stackScale;
             }
 
-            // Smooth spring flight between poses & subtle wind sway on branches
-            const posLerp = Math.min(1, dt * (6.2 + (1.0 - st.heightNorm) * 2.4));
             tmpVecA.copy(targetSlot);
             if (state.stoolPose !== 'stack') {
-              const gentleBreath = Math.sin(elapsed * 1.45 + i * 0.65) * 0.022;
-              tmpVecA.y += gentleBreath;
+              tmpVecA.y += Math.sin(elapsed * 1.45 + i * 0.65) * 0.020 * (1.0 - gathEase);
             }
-            // Entry arc from plinth stack when transitioning into Stool Mode
-            tmpDesiredPos.lerpVectors(st.stackSlot, tmpVecA, localReveal);
-            st.curPos.lerp(tmpDesiredPos, posLerp);
+
+            // First 12 stools smoothly glide down from tree branches to the 12-Seat Hearth Circle!
+            if (i < 12 && gathEase > 0.001) {
+              tmpVecA.lerp(st.gatherSlot, gathEase);
+              tmpVecA.y += Math.sin(gathEase * Math.PI) * 0.55; // graceful parabolic flight arc!
+              poseScale = poseScale * (1.0 - gathEase) + st.gatherScale * gathEase;
+              tmpQuatA.copy(targetQuat).slerp(st.gatherQuat, gathEase);
+              targetQuat = tmpQuatA;
+            }
+
+            if (st.isBeingDragged) {
+              st.curPos.lerp(st.dragLocalTarget, Math.min(1, dt * 16.0));
+            } else {
+              const posLerp = Math.min(1, dt * (6.4 + (1.0 - st.heightNorm) * 2.4));
+              tmpDesiredPos.lerpVectors(st.stackSlot, tmpVecA, localReveal);
+              st.curPos.lerp(tmpDesiredPos, posLerp);
+            }
 
             // Hop impulse decay
             const hopAcc = -st.hopOffset * 42.0 - st.hopVel * 6.5;
@@ -9413,21 +10623,21 @@
 
             st.anchor.position.copy(st.curPos);
             st.anchor.position.y += st.hopOffset;
-            // Radial pop outward during hop
-            if (Math.abs(st.hopOffset) > 0.002 && state.stoolPose !== 'stack') {
+            const onFloorSeat = (i < 12 && gathEase > 0.65);
+            if (Math.abs(st.hopOffset) > 0.002 && state.stoolPose !== 'stack' && !onFloorSeat && !st.isBeingDragged) {
               tmpVecB.set(st.curPos.x, 0, st.curPos.z).normalize();
               st.anchor.position.addScaledVector(tmpVecB, st.hopOffset * 0.55);
             }
 
-            st.curQuat.slerp(targetQuat, Math.min(1, dt * 7.2));
+            st.curQuat.slerp(targetQuat, Math.min(1, dt * 7.5));
             st.anchor.quaternion.copy(st.curQuat);
 
-            // Tactile branch pendulum swing + 360° click flip
-            const windTorque = state.stoolPose === 'stack'
+            // Tactile pendulum swing (calm upright stability when seated on floor, bouncy on hops!)
+            const windTorque = (state.stoolPose === 'stack' || onFloorSeat)
               ? 0.0
               : Math.sin(elapsed * (1.25 + effectiveWind) + i * 0.9) * (0.14 + effectiveWind * 0.55);
-            const swAccX = -st.angX * 26.0 - st.velX * 3.8;
-            const swAccZ = -st.angZ * 26.0 - st.velZ * 3.8 + spinImpulse * 0.95 + windTorque;
+            const swAccX = -st.angX * 28.0 - st.velX * 4.2;
+            const swAccZ = -st.angZ * 28.0 - st.velZ * 4.2 + (onFloorSeat ? 0 : spinImpulse * 0.95) + windTorque;
             st.velX += swAccX * dt;
             st.velZ += swAccZ * dt;
             st.angX = Math.max(-0.48, Math.min(0.48, st.angX + st.velX * dt));
@@ -9436,8 +10646,9 @@
             st.spinAngle += (st.spinTarget - st.spinAngle) * Math.min(1, dt * 8.5);
             st.swingPivot.rotation.set(st.angX, st.spinAngle, st.angZ);
 
-            const targetSc = poseScale * localReveal;
-            st.curScale += (targetSc - st.curScale) * Math.min(1, dt * 9.0);
+            const dragBoost = st.isBeingDragged ? 1.12 : 1.0;
+            const targetSc = poseScale * localReveal * dragBoost;
+            st.curScale += (targetSc - st.curScale) * Math.min(1, dt * 9.5);
             st.anchor.scale.setScalar(Math.max(0.001, st.curScale));
 
             if (st.mirrorGlow) {
@@ -9450,6 +10661,7 @@
           stoolKeyLight.intensity = 0.0;
           stoolAtriumWarmLight.intensity = 0.0;
           stoolRimLight.intensity = 0.0;
+          hearthWarmLight.intensity = 0.0;
           for (let i = 0; i < redStools.length; i++) {
             if (redStools[i].anchor.visible) redStools[i].anchor.visible = false;
             if (redStools[i].mirrorGlow && redStools[i].mirrorGlow.visible) redStools[i].mirrorGlow.visible = false;
